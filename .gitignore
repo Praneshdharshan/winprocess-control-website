@@ -16,3 +16,6 @@ build/
 # env files (keep secrets out of git; .env.example is kept)
 .env
 .env*.local
+
+# vercel
+.vercel

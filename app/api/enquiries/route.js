@@ -98,18 +98,27 @@ export async function POST(request) {
   try {
     if (process.env.RESEND_API_KEY && OWNER_EMAIL) {
       // Resend (https://resend.com) – recommended for Vercel / any host.
-      const resp = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
-        body: JSON.stringify({
-          from: `${FROM_NAME} <${process.env.EMAIL_FROM || "onboarding@resend.dev"}>`,
-          to: OWNER_EMAIL.split(",").map((e) => e.trim()),
-          subject,
-          html,
-          ...(data.email ? { reply_to: data.email } : {}),
-        }),
-        signal: AbortSignal.timeout(10000),
-      });
+      const sendOwner = (fromAddr) =>
+        fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+          body: JSON.stringify({
+            from: `${FROM_NAME} <${fromAddr}>`,
+            to: OWNER_EMAIL.split(",").map((e) => e.trim()),
+            subject,
+            html,
+            ...(data.email ? { reply_to: data.email } : {}),
+          }),
+          signal: AbortSignal.timeout(10000),
+        });
+      let resp = await sendOwner(process.env.EMAIL_FROM || "onboarding@resend.dev");
+      // If EMAIL_FROM's domain isn't verified in Resend yet, fall back to Resend's
+      // test sender so you still get the enquiry (works when OWNER_EMAIL is the
+      // address your Resend account was created with).
+      if (!resp.ok && process.env.EMAIL_FROM && (resp.status === 403 || resp.status === 422)) {
+        console.warn("[enquiry] EMAIL_FROM rejected by Resend, retrying with onboarding@resend.dev:", await resp.text().catch(() => ""));
+        resp = await sendOwner("onboarding@resend.dev");
+      }
       if (!resp.ok) throw new Error(`Resend ${resp.status}: ${await resp.text().catch(() => "")}`);
       const out = await resp.json().catch(() => ({}));
 
