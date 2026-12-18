@@ -1,146 +1,122 @@
-# Win Process Control Engineering — Company Website
+# Win Process Control Engineering — Website (Next.js)
 
-A full-stack corporate website (Home, About, Products, Product detail, Contact,
-enquiry email, WhatsApp, Google sign-in, light/dark themes, SEO).
+The complete company website (Home, About, Products, Product detail, Contact,
+enquiry email, WhatsApp, light/dark themes, SEO) rebuilt on **Next.js 15**
+(App Router). Both the website **and** its API run in this one Next.js app —
+no separate backend and **no database**.
 
-- **Frontend:** React (Create React App + Craco + Tailwind) — runs on port **3000**
-- **Backend:** FastAPI (Python) — runs on port **8001**, all routes under `/api`
-- **Database:** MongoDB
-
----
-
-## 1. Run it on your computer (local VSCode)
-
-You have **two ways**. Option A is the easiest "one click and everything runs".
-
-### Option A — One command with Docker (recommended) ✅
-
-This starts the database, the backend and the website together. You do **not**
-need to install Python, Node or MongoDB — only Docker.
-
-1. Install **Docker Desktop**: https://www.docker.com/products/docker-desktop/
-2. Open this project folder in **VSCode**.
-3. Start everything with **either**:
-   - **Menu:** `Terminal` → `Run Task…` → **“Run App (Docker - everything)”**
-     *(this is the default build task, so you can also press `Ctrl/Cmd + Shift + B`)*, **or**
-   - **Terminal:** run
-     ```bash
-     docker compose up --build
-     ```
-4. Wait for the first build (a few minutes the first time only), then open:
-   - Website → **http://localhost:3000**
-   - API health → **http://localhost:8001/api/**
-
-Stop everything with `Ctrl + C`, then `docker compose down` (or the
-**“Stop App (Docker)”** task).
-
-### Option B — VSCode “Run” (play) button, without Docker
-
-Use this if you prefer running Python and Node directly. You need
-**Python 3.11+**, **Node 20+**, **Yarn**, and a local **MongoDB** running.
-
-1. Create the env files from the templates:
-   ```bash
-   cp backend/.env.example backend/.env
-   cp frontend/.env.example frontend/.env
-   ```
-2. Install dependencies (there are VSCode tasks for these too):
-   ```bash
-   cd backend && pip install -r requirements-local.txt && cd ..
-   cd frontend && yarn install && cd ..
-   ```
-   > ⚠️ Use `backend/requirements-local.txt`, **not** `requirements.txt`.
-   > `requirements.txt` is pinned to Emergent’s internal package mirror and
-   > will not install on a normal computer.
-3. Press the **Run and Debug** button (the ▷ play icon) in VSCode’s left bar,
-   choose **“Run Full App (Backend + Frontend)”**, and press play. Both the API
-   and the website start together.
-4. Open **http://localhost:3000**.
+- Framework: Next.js 15 + React 18
+- Styling: Tailwind CSS (same design as before)
+- Enquiries: validated on the server and **emailed** to you (nothing stored)
+- Sign-in: none (Google sign-in removed as requested)
 
 ---
 
-## 2. Put the code on GitHub
+## 1. Run it on your computer
 
-Use the platform’s built-in **“Save to Github”** button (in the chat input bar
-of this Emergent workspace). It creates/updates your GitHub repository with the
-complete frontend + backend code.
-
-Your `.env` files (which hold secret keys) are intentionally **not** pushed —
-only the safe `.env.example` templates are. This keeps your email key private.
-
----
-
-## 3. Get the code locally from GitHub
-
-Once it is on GitHub, on your computer:
+You need **Node.js 18.18+** (Node 20 recommended) and **Yarn** or **npm**.
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+# 1. install dependencies
+yarn install          # or: npm install
+
+# 2. (optional) enable real enquiry emails
+cp .env.example .env.local
+#   then open .env.local and fill in your email values
+
+# 3. start the dev server
+yarn dev              # or: npm run dev
 ```
 
-Then follow **section 1** above to run it. (Remember to create your `.env`
-files from the `.env.example` templates — see section 4.)
+Open **http://localhost:3000**.
+
+> The site runs and looks exactly the same **without** any email keys — the
+> enquiry form just won't send a real email until you add them (step 2).
+
+### Production build (optional)
+```bash
+yarn build && yarn start
+```
+
+---
+
+## 2. Put it on GitHub
+
+Commit this folder and push it to your GitHub repository. Your secret
+`.env.local` is ignored by git on purpose (only `.env.example` is committed),
+so your email key never ends up public.
+
+```bash
+git init
+git add .
+git commit -m "Win Process website (Next.js)"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<your-repo>.git
+git push -u origin main
+```
+
+---
+
+## 3. Publish it so anyone can open it (public link)
+
+A pure Next.js app like this hosts best on **Vercel** (free tier available):
+
+1. Go to https://vercel.com and sign in with GitHub.
+2. Click **Add New → Project**, pick your repository, and keep the defaults
+   (Vercel auto-detects Next.js).
+3. Under **Environment Variables**, add the four keys from the table below
+   (needed only if you want the enquiry form to send real emails).
+4. Click **Deploy**. You get a public `https://your-project.vercel.app` link.
+5. (Optional) Add your own domain (e.g. `winprocess.in`) in
+   **Settings → Domains**.
+
+> Netlify also works (it supports Next.js). The steps are similar: import the
+> repo, add the environment variables, deploy.
 
 ---
 
 ## 4. Environment variables
 
-Copy each `*.env.example` to `.env` and fill the values.
+Needed to actually **send** enquiry emails. Add them in `.env.local`
+locally and in your host's dashboard (Vercel/Netlify) for production.
 
-**`backend/.env`**
+| Key               | What it is                                                        |
+|-------------------|-------------------------------------------------------------------|
+| `RESEND_API_KEY`  | API key from https://resend.com (free tier is enough)             |
+| `OWNER_EMAIL`     | Where enquiry emails are delivered (comma-separate for several)   |
+| `EMAIL_FROM`      | Sender address on a domain verified in Resend, e.g. `enquiry@winprocess.in` |
+| `EMAIL_FROM_NAME` | Sender name — `Win Process Control Engineering`                   |
 
-| Key                   | What it is                                           |
-|-----------------------|------------------------------------------------------|
-| `MONGO_URL`           | MongoDB connection string                            |
-| `DB_NAME`             | Database name                                        |
-| `CORS_ORIGINS`        | Allowed website origins (e.g. `http://localhost:3000`)|
-| `EMERGENT_EMAIL_KEY`  | Key for the enquiry email (needed only to send mail) |
-| `EMAIL_FROM_NAME`     | Sender name — `Win Process Control Engineering`      |
-| `EMAIL_REPLY_TO`      | Reply-to email address                               |
-| `OWNER_EMAIL`         | Where enquiry emails are delivered                   |
+The visitor's email (if they give one) is set as **Reply-To**, so you can just hit reply.
+`EMERGENT_EMAIL_KEY` still works as a fallback if you have one.
 
-**`frontend/.env`**
-
-| Key                    | What it is                                  |
-|------------------------|---------------------------------------------|
-| `REACT_APP_BACKEND_URL`| URL of the backend (e.g. `http://localhost:8001`) |
-
-> The site runs fine with a placeholder `EMERGENT_EMAIL_KEY`; only the actual
-> *sending* of enquiry emails needs the real key.
-
----
-
-## 5. Publish it so anyone can open it (public link)
-
-**Recommended — Emergent Deploy:** click **Deploy** in this workspace. It
-publishes the backend, database and website together and gives you a public
-URL you can open from anywhere. You can later connect your own custom domain
-(e.g. `winprocess.com`) so visitors only see your company name.
-
-**Do-it-yourself hosting** (more work): a full-stack app like this needs three
-pieces — a managed MongoDB (e.g. MongoDB Atlas), a backend host
-(e.g. Render / Railway), and a frontend host (e.g. Vercel / Netlify). Point the
-frontend’s `REACT_APP_BACKEND_URL` at your deployed backend URL. GitHub alone
-(e.g. GitHub Pages) **cannot** host the backend or database.
+### Server-side validation (`app/api/enquiries/route.js`)
+Every enquiry is checked on the server, whatever the browser sends:
+- JSON only, same-origin only, max 10 KB body
+- Rate limit: 5 enquiries per IP per 10 minutes
+- Spam traps: hidden honeypot field + "filled too fast" timer (bots get a fake success)
+- Field rules in `lib/enquirySchema.js` (shared with the form for instant feedback):
+  name letters only (2–80), phone 10–15 digits, valid email or empty,
+  product must be one from the list, message 10–2000 chars, no HTML, max 2 links
+- Unknown fields are rejected; all values are HTML-escaped in the email
+- Errors come back per field (`{ detail, errors: { phone: "..." } }`) and show under each input
 
 ---
 
-## 6. Project structure
+## 5. Project structure
 
 ```
-.
-├── backend/                 # FastAPI app
-│   ├── server.py            # API (routes under /api, enquiry email)
-│   ├── requirements.txt     # Emergent mirror pins (platform only)
-│   ├── requirements-local.txt  # lean deps for local / Docker  ← use this
-│   ├── Dockerfile
-│   └── .env.example
-├── frontend/                # React website
-│   ├── src/
-│   ├── public/              # SEO assets, brochure, images
-│   ├── Dockerfile
-│   └── .env.example
-├── docker-compose.yml       # runs mongo + backend + frontend together
-└── .vscode/                 # Run button + tasks config
+app/
+  layout.jsx              # global SEO metadata, fonts, theme, shared chrome
+  page.jsx                # Home
+  about/page.jsx          # About Us
+  products/page.jsx       # Products listing
+  products/[id]/page.jsx  # Product detail (pre-rendered for every product)
+  contact/page.jsx        # Contact
+  api/enquiries/route.js  # enquiry form endpoint (server validation + email)
+  globals.css             # theme + Tailwind styles
+components/                # Header, Footer, cards, modal, WhatsApp, views, ...
+context/                   # theme + enquiry modal state
+data/site.js               # all company + product content
+public/                    # images, brochure, icons, robots.txt, sitemap.xml
 ```

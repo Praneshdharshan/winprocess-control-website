@@ -1,0 +1,72 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { CATEGORIES, PRODUCTS } from "@/data/site";
+
+// Desktop drop-down under the "Products" nav item: one column per category + the full range of any product family.
+export default function ProductsMegaMenu({ onNavigate }) {
+  const categories = CATEGORIES.filter((c) => c !== "All");
+  const families = PRODUCTS.filter((p) => p.variants);
+
+  return (
+    <div data-testid="products-mega-menu" className="absolute inset-x-0 top-full hidden border-b border-border bg-background shadow-2xl shadow-black/10 lg:block">
+      <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-6 py-8">
+        {categories.map((cat) => {
+          const items = PRODUCTS.filter((p) => p.category === cat);
+          return (
+            <div key={cat} className="col-span-2">
+              <p className="font-tech text-[11px] uppercase tracking-[0.25em] text-primary">{items[0].brand}</p>
+              <h4 className="font-heading mt-1 text-sm font-bold text-foreground">{cat}</h4>
+              <ul className="mt-3 space-y-1">
+                {items.map((p) => (
+                  <li key={p.id}>
+                    <Link
+                      href={`/products/${p.id}`}
+                      onClick={onNavigate}
+                      data-testid={`mega-product-${p.id}`}
+                      className="inline-flex items-center gap-1.5 py-1 text-sm text-foreground/80 transition-colors hover:text-primary"
+                    >
+                      {p.name}
+                      {p.variants && <span className="font-tech rounded-full bg-primary/10 px-1.5 py-px text-[10px] font-semibold text-primary">{p.variants.length}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+
+        {families.map((f) => (
+          <div key={f.id} className="col-span-6 rounded-2xl border border-border bg-muted/40 p-5" data-testid={`mega-range-${f.id}`}>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="font-tech text-[11px] uppercase tracking-[0.25em] text-primary">
+                  {f.brand} · {f.variants.length} types
+                </p>
+                <h4 className="font-heading mt-1 text-sm font-bold text-foreground">{f.name} range</h4>
+              </div>
+              <Link href={`/products/${f.id}#range`} onClick={onNavigate} data-testid={`mega-range-all-${f.id}`} className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-primary hover:underline">
+                View all <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <ul className="mt-3 grid grid-cols-3 gap-x-5">
+              {f.variants.map((v) => (
+                <li key={v.id} className="min-w-0">
+                  <Link
+                    href={`/products/${f.id}/${v.id}`}
+                    onClick={onNavigate}
+                    data-testid={`mega-variant-${v.id}`}
+                    className="block truncate py-[3px] text-[13px] text-foreground/75 transition-colors hover:text-primary"
+                  >
+                    {v.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
