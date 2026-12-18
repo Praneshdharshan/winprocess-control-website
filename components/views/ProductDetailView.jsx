@@ -58,6 +58,7 @@ export default function ProductDetailView({ product, related }) {
         overview={product.overview}
         enquiryName={product.name}
         image={product.image}
+        gallery={product.gallery}
       />
 
       {product.variants && <VariantRange product={product} />}

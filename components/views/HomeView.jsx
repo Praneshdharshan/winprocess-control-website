@@ -6,7 +6,7 @@ import { ArrowRight, Download, Phone, Layers, Gauge, PenTool, Ruler } from "luci
 import { COMPANY, IMAGES, PRODUCTS, BRANDS, INDUSTRIES, WHY_US, MATERIALS } from "@/data/site";
 import { useEnquiry } from "@/context/EnquiryContext";
 import Reveal from "@/components/Reveal";
-import ProductCard from "@/components/ProductCard";
+import ProductCatalog from "@/components/ProductCatalog";
 import Counter from "@/components/Counter";
 
 const WHY_ICONS = [Layers, Gauge, PenTool, Ruler];
@@ -87,20 +87,6 @@ const Hero = () => {
   );
 };
 
-const Brands = () => (
-  <section data-testid="home-brands" className="relative z-10 mx-auto -mt-10 max-w-7xl px-6">
-    <div className="grid gap-5 md:grid-cols-3">
-      {BRANDS.map((b, i) => (
-        <Reveal key={b.id} delay={i * 0.1} className="rounded-2xl border border-border bg-card p-6 shadow-lg shadow-primary/5">
-          <p className="font-heading text-2xl font-bold tracking-wide text-primary">{b.name}</p>
-          <p className="font-heading mt-1 text-base font-semibold text-foreground">{b.title}</p>
-          <p className="mt-2 text-sm text-muted-foreground">{b.text}</p>
-        </Reveal>
-      ))}
-    </div>
-  </section>
-);
-
 const Stats = () => (
   <section data-testid="home-stats" className="mx-auto max-w-7xl px-6 pt-20">
     <div className="grid grid-cols-2 gap-x-4 gap-y-8 rounded-2xl bg-[hsl(var(--brand-deep))] px-5 py-8 text-white sm:gap-6 sm:px-6 sm:py-10 md:grid-cols-4 md:px-10">
@@ -122,23 +108,18 @@ const Stats = () => (
 );
 
 const FeaturedProducts = () => (
-  <section data-testid="home-products" className="mx-auto max-w-7xl px-6 py-24">
-    <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+  <section data-testid="home-products" className="mx-auto max-w-7xl px-6 pb-20 pt-16">
+    <Reveal className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div>
         <p className="font-tech text-xs uppercase tracking-[0.3em] text-primary">Our Products</p>
         <h2 className="font-heading mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Valves, fittings &amp; components for process control</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Three product ranges, manufactured in Chennai in stainless, carbon, alloy and nickel alloy steels.</p>
       </div>
-      <Link data-testid="home-view-all-products" href="/products" className="flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-        View all {PRODUCTS.length} products <ArrowRight className="h-4 w-4" />
+      <Link data-testid="home-view-all-products" href="/products" className="flex shrink-0 items-center gap-2 rounded-full border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+        Full catalogue ({PRODUCTS.length}) <ArrowRight className="h-4 w-4" />
       </Link>
     </Reveal>
-    <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {PRODUCTS.slice(0, 6).map((p, i) => (
-        <Reveal key={p.id} delay={(i % 3) * 0.1}>
-          <ProductCard product={p} />
-        </Reveal>
-      ))}
-    </div>
+    <ProductCatalog />
   </section>
 );
 
@@ -224,9 +205,8 @@ export default function HomeView() {
   return (
     <div data-testid="home-page">
       <Hero />
-      <Brands />
-      <Stats />
       <FeaturedProducts />
+      <Stats />
       <WhyUs />
       <Industries />
       <CTA />

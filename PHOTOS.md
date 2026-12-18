@@ -11,16 +11,22 @@ folder** and redeploy. No code changes needed.
 - Square crop, at least **1200 × 1200 px**, saved as `.jpg`
 - Clean fingerprints off polished SS before shooting
 
-## Fix first (these look wrong / unrealistic)
+## Status (Dec 2026)
+Real photos from your IndiaMART listing are now used (background cleaned, WIN brand tag added) for:
+ball valves, needle valves, manifold valves, condensate pot, high-pressure fittings, tube fitting male branch tee,
+plus extra gallery photos in `public/images/products/gallery/`.
+
+Still AI images (replace these first with real photos):
 | File | Problem |
 |------|---------|
-| `public/images/products/tube-fittings/double-ferrule.jpg` | Shows two plain rings — a real set is a tapered front ferrule + short back ferrule |
-| `public/images/products/tube-fittings/tube-plug.jpg` | Looks like a nozzle, not a tube plug |
-| `public/images/products/non-return-valve.jpg` | Dark, unclear black parts — doesn't look like an SS check valve |
-| `public/images/products/valve-fittings.jpg` | Random mix of parts, nothing recognisable |
-| `public/images/products/high-pressure-fittings.jpg` | Brass/zinc blocks — show your SS high-pressure elbow/tee/cross |
-| `public/images/products/thermowells.jpg` | Odd brass/gold pieces mixed in |
-| `public/images/products/tube-fittings/male-run-tee.jpg`, `bulkhead-male-connector.jpg`, `equal-tee.jpg`, `male-branch-tee.jpg` | Fake engraved text ("316SS 5000 PSI") that doesn't match your ratings |
+| `public/images/products/non-return-valve.jpg` | Doesn't look like your check valve |
+| `public/images/products/valve-fittings.jpg` | Random mix of parts |
+| `public/images/products/thermowells.jpg` | Odd brass pieces mixed in |
+| `public/images/products/tube-fittings/double-ferrule.jpg` | Two plain rings, not a front + back ferrule set |
+| `public/images/products/tube-fittings/tube-plug.jpg` | Looks like a nozzle |
+| globe-valve, gate-valve, air-header, syphon, quick-release-coupling, other tube fittings | Look right, but are not your parts |
+
+Send new photos to Claude and they will be cleaned up and branded the same way.
 
 ## All product photo files
 Main products (`public/images/products/`): manifold-valves, ball-valves, needle-valves,

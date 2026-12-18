@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Download, MessageCircle } from "lucide-react";
 import { COMPANY, IMAGES } from "@/data/site";
 import { useEnquiry } from "@/context/EnquiryContext";
 
 // Blue hero shared by product family pages and individual fitting pages.
-export default function DetailHero({ back, brand, label, title, overview, enquiryName, image, testId }) {
+export default function DetailHero({ back, brand, label, title, overview, enquiryName, image, gallery, testId }) {
   const { openEnquiry } = useEnquiry();
+  const photos = gallery?.length ? gallery : [image];
+  const [active, setActive] = useState(0);
   const wa = encodeURIComponent(`Hello Win Process Control Engineering, I'd like a quote for ${enquiryName}.`);
 
   return (
@@ -58,8 +61,22 @@ export default function DetailHero({ back, brand, label, title, overview, enquir
         </div>
         <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="lg:col-span-5">
           <div className="product-tile overflow-hidden rounded-3xl shadow-2xl">
-            <img src={image} alt={`${title} – ${COMPANY.name}`} className="aspect-square w-full object-cover" />
+            <img src={photos[active] || image} alt={`${title} – ${COMPANY.name}`} className="aspect-square w-full object-cover" />
           </div>
+          {photos.length > 1 && (
+            <div className="mt-4 flex gap-3" data-testid={`${testId}-gallery`}>
+              {photos.map((src, i) => (
+                <button
+                  key={src}
+                  onClick={() => setActive(i)}
+                  aria-label={`Show photo ${i + 1} of ${title}`}
+                  className={`h-20 w-20 overflow-hidden rounded-xl border-2 bg-white transition-all ${i === active ? "border-white shadow-lg" : "border-white/30 opacity-70 hover:opacity-100"}`}
+                >
+                  <img src={src} alt="" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
         </motion.div>
       </div>
     </section>

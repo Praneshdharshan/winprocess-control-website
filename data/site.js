@@ -60,6 +60,7 @@ export const PRODUCTS = [
     brand: "WIN-VAL",
     category: "Valves",
     image: "/images/products/manifold-valves.jpg",
+    gallery: ["/images/products/manifold-valves.jpg", "/images/products/gallery/manifold-2-way.jpg"],
     description: "2-way, 3-way and 5-way instrumentation manifolds for pressure and differential pressure transmitter hook-ups.",
     overview:
       "Our manifold valves combine block, equalise and vent functions in a single compact body, reducing leak paths and installation time for pressure and DP transmitters. Available in direct and remote mounting styles across a wide range of materials.",
@@ -78,6 +79,7 @@ export const PRODUCTS = [
     brand: "WIN-VAL",
     category: "Valves",
     image: "/images/products/ball-valves.jpg",
+    gallery: ["/images/products/ball-valves.jpg", "/images/products/gallery/ball-valve-2.jpg", "/images/products/gallery/ball-valve-3.jpg"],
     description: "Bar stock and investment cast ball valves in 2-piece and 3-piece designs for quarter-turn shut-off.",
     overview:
       "Quarter-turn ball valves offering bubble-tight shut-off for gas and liquid service. Bar stock and IC body options in 2PC / 3PC designs, with lever handles and a wide choice of end connections including tube OD.",
@@ -96,6 +98,7 @@ export const PRODUCTS = [
     brand: "WIN-VAL",
     category: "Valves",
     image: "/images/products/needle-valves.jpg",
+    gallery: ["/images/products/needle-valves.jpg", "/images/products/gallery/needle-valve-tbar.jpg"],
     description: "Bar stock needle valves for fine flow regulation and positive shut-off in high pressure instrument lines.",
     overview:
       "Precision bar stock needle valves for throttling and shut-off duty on instrumentation, sampling and gauge lines. Straight and angle patterns, available in imperial and metric tube OD sizes with multiple thread standards.",
@@ -188,6 +191,7 @@ export const PRODUCTS = [
     brand: "WIN-LOK",
     category: "Tube & Pipe Fittings",
     image: "/images/products/pipe-fittings.jpg",
+    gallery: ["/images/products/pipe-fittings.jpg", "/images/products/gallery/pipe-coupling.jpg"],
     description: "Threaded and socket weld pipe fittings – couplings, elbows, tees, crosses, unions, nipples and adaptors.",
     overview:
       "High pressure pipe fittings machined from certified bar stock: half and full couplings, elbows, tees, crosses, unions, pipe nipples and adaptors, in all common thread forms.",
