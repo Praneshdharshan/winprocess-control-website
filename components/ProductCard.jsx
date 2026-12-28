@@ -11,7 +11,7 @@ export default function ProductCard({ product }) {
   return (
     <article
       data-testid={`product-card-${product.id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10"
     >
       <Link href={href} data-testid={`product-image-link-${product.id}`} className="product-tile relative block aspect-[4/3] overflow-hidden">
         <img
@@ -39,7 +39,7 @@ export default function ProductCard({ product }) {
           {product.specs.slice(2, 5).map(([k, v]) => (
             <div key={k} className="flex gap-2 text-xs">
               <dt className="w-28 shrink-0 font-semibold text-foreground/70">{k}</dt>
-              <dd className="w-0 flex-1 truncate text-muted-foreground">{v}</dd>
+              <dd className="min-w-0 flex-1 break-words md:truncate text-muted-foreground">{v}</dd>
             </div>
           ))}
         </dl>

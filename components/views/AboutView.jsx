@@ -26,9 +26,9 @@ export default function AboutView() {
         imageAlt="Petrochemical plant pipework"
       />
 
-      <section className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-2 lg:items-center">
+      <section className="mx-auto grid max-w-7xl gap-10 lg:gap-14 px-5 py-14 sm:px-6 md:py-24 lg:grid-cols-2 lg:items-center">
         <Reveal>
-          <img src={IMAGES.workshop} alt="Precision machining at Win Process Control Engineering" className="h-[440px] w-full rounded-3xl object-cover" />
+          <img src={IMAGES.workshop} alt="Precision machining at Win Process Control Engineering" className="h-64 w-full sm:h-[440px] rounded-3xl object-cover" />
         </Reveal>
         <Reveal delay={0.1}>
           <p className="font-tech text-xs uppercase tracking-[0.3em] text-primary">Our Story</p>
@@ -46,16 +46,16 @@ export default function AboutView() {
         </Reveal>
       </section>
 
-      <section className="border-y border-border bg-muted/40 py-24">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-2">
-          <Reveal className="rounded-2xl border border-border bg-card p-8">
+      <section className="border-y border-border bg-muted/40 py-14 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:gap-6 sm:px-6 md:grid-cols-2">
+          <Reveal className="rounded-2xl border border-border bg-card p-6 md:p-8">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><Target className="h-5 w-5" /></span>
             <h3 className="font-heading mt-4 text-xl font-semibold text-foreground">Our Mission</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               To deliver high quality instrumentation valves, fittings and engineering components in the right material for every high pressure, temperature and vacuum application.
             </p>
           </Reveal>
-          <Reveal delay={0.1} className="rounded-2xl border border-border bg-card p-8">
+          <Reveal delay={0.1} className="rounded-2xl border border-border bg-card p-6 md:p-8">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><Eye className="h-5 w-5" /></span>
             <h3 className="font-heading mt-4 text-xl font-semibold text-foreground">Our Vision</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -65,12 +65,12 @@ export default function AboutView() {
         </div>
       </section>
 
-      <section data-testid="about-process" className="mx-auto max-w-7xl px-6 py-24">
+      <section data-testid="about-process" className="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-24">
         <Reveal>
           <p className="font-tech text-xs uppercase tracking-[0.3em] text-primary">How We Work</p>
           <h2 className="font-heading mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">From design to delivery</h2>
         </Reveal>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid md:mt-12 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {PROCESS.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.1} className="relative rounded-2xl border border-border bg-card p-6">
               <span className="font-tech absolute right-5 top-5 text-xs text-muted-foreground">0{i + 1}</span>
@@ -82,14 +82,14 @@ export default function AboutView() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-muted/40 py-24">
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-2">
+      <section className="border-t border-border bg-muted/40 py-14 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:gap-14 lg:grid-cols-2">
           <Reveal>
             <p className="font-tech text-xs uppercase tracking-[0.3em] text-primary">Our Brands</p>
             <h2 className="font-heading mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Three ranges, one standard</h2>
             <ul className="mt-8 space-y-4">
               {BRANDS.map((b) => (
-                <li key={b.id} className="flex gap-4 rounded-2xl border border-border bg-card p-4">
+                <li key={b.id} className="flex flex-col items-start gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:gap-4">
                   <span className="font-heading shrink-0 rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-primary-foreground">{b.name}</span>
                   <div>
                     <p className="font-semibold text-foreground">{b.title}</p>
@@ -119,11 +119,11 @@ export default function AboutView() {
                 </span>
               ))}
             </div>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
               <button data-testid="about-enquiry-button" onClick={() => openEnquiry()} className="rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:brightness-110 active:scale-95">
                 Discuss your requirement
               </button>
-              <a data-testid="about-brochure-link" href={IMAGES.brochure} download className="flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+              <a data-testid="about-brochure-link" href={IMAGES.brochure} download className="flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
                 <Download className="h-4 w-4" /> Download Brochure
               </a>
             </div>

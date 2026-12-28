@@ -58,8 +58,9 @@ export default function EnquiryForm({ defaultProduct = "", onSuccess, idPrefix =
     }
   };
 
+  // 16px text on phones: iOS zooms the whole page when a smaller field is focused.
   const inputCls =
-    "w-full rounded-lg border border-input bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20";
+    "w-full rounded-lg border border-input bg-background px-4 py-2.5 text-base text-foreground sm:text-sm placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20";
   const errCls = "border-destructive focus:border-destructive focus:ring-destructive/20";
   const cls = (key) => (errors[key] ? `${inputCls} ${errCls}` : inputCls);
   const Err = ({ k }) =>
@@ -72,7 +73,7 @@ export default function EnquiryForm({ defaultProduct = "", onSuccess, idPrefix =
   const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground";
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4" data-testid={`${idPrefix}-form`}>
+    <form onSubmit={submit} noValidate className="space-y-3 sm:space-y-4" data-testid={`${idPrefix}-form`}>
       {/* Honeypot: hidden from people, bots fill it in. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
@@ -80,7 +81,7 @@ export default function EnquiryForm({ defaultProduct = "", onSuccess, idPrefix =
           <input type="text" name="hp_x9k2" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
         </label>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
         <div>
           <label htmlFor={`${idPrefix}-name`} className={labelCls}>Name *</label>
           <input {...a11y("name")} data-testid={`${idPrefix}-name-input`} required maxLength={80} autoComplete="name" value={form.name} onChange={set("name")} placeholder="Your full name" className={cls("name")} />
