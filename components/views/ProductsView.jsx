@@ -39,7 +39,7 @@ export default function ProductsView() {
         imageAlt="Stainless steel ball valves"
       />
 
-      <section className="mx-auto max-w-7xl px-6 py-16">
+      <section className="mx-auto max-w-7xl px-5 py-10 sm:px-6 md:py-16">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2" data-testid="category-filter">
             {CATEGORIES.map((c) => (
@@ -47,7 +47,7 @@ export default function ProductsView() {
                 key={c}
                 data-testid={`category-${slug(c)}`}
                 onClick={() => setCategory(c)}
-                className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`rounded-full border px-3.5 py-2 text-sm sm:px-4 font-semibold transition-colors ${
                   category === c ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:border-primary/60"
                 }`}
               >
@@ -62,7 +62,7 @@ export default function ProductsView() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by name, size, material..."
-              className="w-full rounded-full border border-input bg-card py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="w-full rounded-full border border-input bg-card py-2.5 pl-10 pr-4 text-base text-foreground sm:text-sm placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
           </div>
         </div>
@@ -111,7 +111,7 @@ export default function ProductsView() {
       </section>
 
       <section className="border-t border-border bg-muted/40">
-        <Reveal className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between">
+        <Reveal className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 sm:px-6 md:flex-row md:py-16 md:items-center md:justify-between">
           <div>
             <p className="font-tech text-xs uppercase tracking-[0.3em] text-primary">Custom Manufacturing</p>
             <h2 className="font-heading mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Need a special size, material or end connection?</h2>

@@ -10,7 +10,7 @@ export default function WhatsAppFloat() {
   const text = encodeURIComponent(COMPANY.whatsappText);
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-40 sm:bottom-5 sm:right-5 flex flex-col items-end gap-3">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -50,10 +50,10 @@ export default function WhatsAppFloat() {
         data-testid="whatsapp-chat-button"
         onClick={() => setOpen((o) => !o)}
         aria-label="Chat on WhatsApp"
-        className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-emerald-900/30 transition-transform hover:scale-105 active:scale-95"
+        className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-emerald-900/30 transition-transform hover:scale-105 active:scale-95 sm:h-14 sm:w-14"
       >
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-30" />
-        {open ? <X className="relative h-7 w-7" /> : <MessageCircle className="relative h-7 w-7" />}
+        {open ? <X className="relative h-6 w-6 sm:h-7 sm:w-7" /> : <MessageCircle className="relative h-6 w-6 sm:h-7 sm:w-7" />}
       </button>
     </div>
   );

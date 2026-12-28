@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, Phone, Mail, Download, ChevronDown } from "lucide-react";
 import { COMPANY, IMAGES } from "@/data/site";
 import { useEnquiry } from "@/context/EnquiryContext";
+import useScrollLock from "@/lib/useScrollLock";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import ProductsMegaMenu from "@/components/nav/ProductsMegaMenu";
@@ -29,6 +30,8 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [treeOpen, setTreeOpen] = useState(false);
+
+  useScrollLock(menuOpen);
 
   // Close every menu whenever the route changes.
   useEffect(() => {
@@ -104,9 +107,10 @@ export default function Header() {
             <ThemeToggle />
             <button
               data-testid="mobile-menu-toggle"
-              className="rounded-md p-1.5 text-foreground hover:bg-muted"
+              className="rounded-md p-2.5 text-foreground hover:bg-muted"
               onClick={() => setMenuOpen((o) => !o)}
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
             >
               {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -116,7 +120,7 @@ export default function Header() {
         {megaOpen && <ProductsMegaMenu onNavigate={() => setMegaOpen(false)} />}
 
         {menuOpen && (
-          <nav className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-border bg-background px-4 py-3 lg:hidden" data-testid="mobile-nav">
+          <nav className="max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain md:max-h-[calc(100dvh-104px)] border-t border-border bg-background px-4 py-3 lg:hidden" data-testid="mobile-nav">
             {NAV.map((n) => (
               <div key={n.to}>
                 <div className="flex items-center">
@@ -134,7 +138,7 @@ export default function Header() {
                       onClick={() => setTreeOpen((o) => !o)}
                       aria-label="Browse product categories"
                       aria-expanded={treeOpen}
-                      className="ml-1 rounded-md p-2 text-foreground/70 hover:bg-muted"
+                      className="ml-1 rounded-md p-3 text-foreground/70 hover:bg-muted"
                     >
                       <ChevronDown className={`h-5 w-5 transition-transform duration-200 ${treeOpen ? "rotate-180" : ""}`} />
                     </button>

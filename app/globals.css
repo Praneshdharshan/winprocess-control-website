@@ -67,6 +67,8 @@
     body {
         @apply bg-background text-foreground;
         margin: 0;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
         font-family: "Manrope", system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -154,3 +156,9 @@
     }
 }
 .App { min-height: 100vh; }
+
+@media (max-width: 1023px) {
+    body.scroll-locked {
+        overflow: hidden;
+    }
+}

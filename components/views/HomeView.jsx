@@ -18,7 +18,7 @@ const Hero = () => {
     <section data-testid="home-hero" className="hero-gradient relative overflow-hidden pt-[72px] text-white md:pt-[104px]">
       <img src={IMAGES.hero} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-soft-light" />
       <div className="absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-14 lg:grid-cols-12 lg:pb-28 lg:pt-20">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-12 lg:pb-28 lg:pt-20">
         <div className="lg:col-span-7">
           <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="font-tech flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-blue-100">
             <span className="h-px w-10 bg-blue-100/70" /> Chennai · Est. {COMPANY.established}
@@ -35,18 +35,18 @@ const Hero = () => {
             {COMPANY.name} designs, develops and manufactures manifold, needle, ball, globe and gate valves, tube &amp; pipe fittings and
             engineering components in stainless, carbon, alloy and nickel alloy steels.
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }} className="mt-9 flex flex-wrap gap-4">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }} className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-4">
             <button
               data-testid="hero-enquiry-button"
               onClick={() => openEnquiry()}
-              className="flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary shadow-xl shadow-blue-900/20 transition-all hover:bg-blue-50 active:scale-95"
+              className="flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary shadow-xl shadow-blue-900/20 transition-all hover:bg-blue-50 active:scale-95"
             >
               Request a Quote <ArrowRight className="h-4 w-4" />
             </button>
             <Link
               data-testid="hero-products-link"
               href="/products"
-              className="flex items-center gap-2 rounded-full border border-white/50 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="flex items-center justify-center gap-2 rounded-full border border-white/50 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               Explore Products
             </Link>
@@ -54,14 +54,14 @@ const Hero = () => {
               data-testid="hero-brochure-link"
               href={IMAGES.brochure}
               download
-              className="flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold text-blue-100 transition-colors hover:text-white"
+              className="flex items-center justify-center gap-2 rounded-full px-5 py-2 sm:py-3.5 text-sm font-semibold text-blue-100 transition-colors hover:text-white"
             >
               <Download className="h-4 w-4" /> Brochure
             </a>
           </motion.div>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }} className="mt-12 flex flex-wrap gap-3">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }} className="mt-8 flex flex-wrap gap-2 sm:mt-12 sm:gap-3">
             {BRANDS.map((b) => (
-              <span key={b.id} className="font-heading rounded-full border-2 border-white/80 bg-white/10 px-5 py-1.5 text-sm font-bold tracking-wide backdrop-blur">
+              <span key={b.id} className="font-heading rounded-full border-2 border-white/80 bg-white/10 px-3.5 py-1.5 text-xs sm:px-5 sm:text-sm font-bold tracking-wide backdrop-blur">
                 {b.name}
               </span>
             ))}
@@ -88,8 +88,8 @@ const Hero = () => {
 };
 
 const Brands = () => (
-  <section data-testid="home-brands" className="relative z-10 mx-auto -mt-10 max-w-7xl px-6">
-    <div className="grid gap-5 md:grid-cols-3">
+  <section data-testid="home-brands" className="relative z-10 mx-auto -mt-10 max-w-7xl px-5 sm:px-6">
+    <div className="grid gap-4 md:grid-cols-3 md:gap-5">
       {BRANDS.map((b, i) => (
         <Reveal key={b.id} delay={i * 0.1} className="rounded-2xl border border-border bg-card p-6 shadow-lg shadow-primary/5">
           <p className="font-heading text-2xl font-bold tracking-wide text-primary">{b.name}</p>
@@ -102,7 +102,7 @@ const Brands = () => (
 );
 
 const Stats = () => (
-  <section data-testid="home-stats" className="mx-auto max-w-7xl px-6 pt-20">
+  <section data-testid="home-stats" className="mx-auto max-w-7xl px-5 pt-12 sm:px-6 md:pt-20">
     <div className="grid grid-cols-2 gap-x-4 gap-y-8 rounded-2xl bg-[hsl(var(--brand-deep))] px-5 py-8 text-white sm:gap-6 sm:px-6 sm:py-10 md:grid-cols-4 md:px-10">
       {[
         { value: 15, suffix: "+", label: "Product Lines" },
@@ -122,7 +122,7 @@ const Stats = () => (
 );
 
 const FeaturedProducts = () => (
-  <section data-testid="home-products" className="mx-auto max-w-7xl px-6 py-24">
+  <section data-testid="home-products" className="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-24">
     <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div>
         <p className="font-tech text-xs uppercase tracking-[0.3em] text-primary">Our Products</p>
@@ -132,7 +132,7 @@ const FeaturedProducts = () => (
         View all {PRODUCTS.length} products <ArrowRight className="h-4 w-4" />
       </Link>
     </Reveal>
-    <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-8 grid gap-5 sm:gap-6 md:mt-12 sm:grid-cols-2 lg:grid-cols-3">
       {PRODUCTS.slice(0, 6).map((p, i) => (
         <Reveal key={p.id} delay={(i % 3) * 0.1}>
           <ProductCard product={p} />
@@ -143,8 +143,8 @@ const FeaturedProducts = () => (
 );
 
 const WhyUs = () => (
-  <section data-testid="home-why-us" className="border-y border-border bg-muted/40 py-24">
-    <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-2 lg:items-center">
+  <section data-testid="home-why-us" className="border-y border-border bg-muted/40 py-14 md:py-24">
+    <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:gap-14 lg:grid-cols-2 lg:items-center">
       <Reveal>
         <p className="font-tech text-xs uppercase tracking-[0.3em] text-primary">Why Win Process</p>
         <h2 className="font-heading mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Quality-driven manufacturing for critical lines</h2>
@@ -152,7 +152,7 @@ const WhyUs = () => (
           An accent on quality combined with ongoing research and development has given {COMPANY.shortName} a reputation for excellence across
           process control industries.
         </p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 sm:grid-cols-2">
           {WHY_US.map((w, i) => {
             const Icon = WHY_ICONS[i];
             return (
@@ -168,7 +168,7 @@ const WhyUs = () => (
         </div>
       </Reveal>
       <Reveal delay={0.15} className="relative">
-        <img src={IMAGES.workshop} alt="CNC machining of a stainless steel valve body" className="h-[460px] w-full rounded-3xl object-cover" />
+        <img src={IMAGES.workshop} alt="CNC machining of a stainless steel valve body" className="h-64 w-full sm:h-[460px] rounded-3xl object-cover" />
         <div className="absolute -bottom-6 -left-6 hidden rounded-2xl border border-border bg-card p-5 shadow-2xl md:block">
           <p className="font-tech text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Materials of construction</p>
           <p className="mt-2 max-w-xs text-sm font-medium text-foreground">{MATERIALS.join(" · ")}</p>
@@ -179,15 +179,15 @@ const WhyUs = () => (
 );
 
 const Industries = () => (
-  <section data-testid="home-industries" className="mx-auto max-w-7xl px-6 py-24">
+  <section data-testid="home-industries" className="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-24">
     <Reveal className="text-center">
       <p className="font-tech text-xs uppercase tracking-[0.3em] text-primary">Industries We Serve</p>
       <h2 className="font-heading mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Trusted across process control industries</h2>
     </Reveal>
-    <div className="mt-12 flex flex-wrap justify-center gap-3">
+    <div className="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3 md:mt-12">
       {INDUSTRIES.map((ind, i) => (
         <Reveal key={ind} delay={i * 0.05} y={12}>
-          <span className="hex-clip inline-flex h-24 w-28 items-center justify-center bg-primary/10 px-3 text-center text-sm font-semibold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+          <span className="hex-clip inline-flex h-[84px] w-[100px] items-center justify-center bg-primary/10 px-2 text-center text-[11px] sm:h-24 sm:w-28 sm:px-3 sm:text-sm font-semibold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
             {ind}
           </span>
         </Reveal>
@@ -199,8 +199,8 @@ const Industries = () => (
 const CTA = () => {
   const { openEnquiry } = useEnquiry();
   return (
-    <section data-testid="home-cta" className="mx-auto max-w-7xl px-6 pb-24">
-      <Reveal className="hero-gradient relative overflow-hidden rounded-3xl p-10 text-white md:p-16">
+    <section data-testid="home-cta" className="mx-auto max-w-7xl px-5 pb-14 sm:px-6 md:pb-24">
+      <Reveal className="hero-gradient relative overflow-hidden rounded-3xl p-6 text-white sm:p-10 md:p-16">
         <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Have a drawing or a spec sheet?</h2>
@@ -210,7 +210,7 @@ const CTA = () => {
             <button data-testid="cta-enquiry-button" onClick={() => openEnquiry("Custom Component")} className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-all hover:bg-blue-50 active:scale-95">
               Get in Touch
             </button>
-            <a data-testid="cta-call-link" href={`tel:+${COMPANY.phones[0].raw}`} className="flex items-center gap-2 rounded-full border border-white/50 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+            <a data-testid="cta-call-link" href={`tel:+${COMPANY.phones[0].raw}`} className="flex items-center justify-center gap-2 rounded-full border border-white/50 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
               <Phone className="h-4 w-4" /> {COMPANY.phones[0].label}
             </a>
           </div>

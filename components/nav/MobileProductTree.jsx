@@ -17,7 +17,7 @@ export default function MobileProductTree({ onNavigate }) {
                   href={`/products/${p.id}`}
                   onClick={onNavigate}
                   data-testid={`mobile-product-${p.id}`}
-                  className="flex items-center gap-2 py-1.5 text-sm text-foreground/80"
+                  className="flex items-center gap-2 py-2.5 text-sm text-foreground/80"
                 >
                   {p.name}
                   {p.variants && <span className="font-tech rounded-full bg-primary/10 px-1.5 py-px text-[10px] font-semibold text-primary">{p.variants.length} types</span>}

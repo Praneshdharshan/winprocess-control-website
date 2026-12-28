@@ -6,10 +6,10 @@ export default function Footer() {
   const { registered, works } = COMPANY.addresses;
   return (
     <footer className="bg-[hsl(var(--brand-deep))] text-blue-100" data-testid="site-footer">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:px-6 md:gap-12 md:py-16 lg:grid-cols-12">
+        <div className="col-span-2 md:col-span-1 lg:col-span-4">
           <div className="inline-block rounded-xl bg-white p-3">
-            <img src={IMAGES.logo} alt="Win Process Control Engineering logo" className="h-24 w-auto" />
+            <img src={IMAGES.logo} alt="Win Process Control Engineering logo" className="h-20 w-auto md:h-24" />
           </div>
           <p className="font-heading mt-5 text-lg font-semibold text-white">{COMPANY.name}</p>
           <p className="mt-1 text-sm text-blue-200/80">{COMPANY.tagline}</p>
@@ -25,20 +25,20 @@ export default function Footer() {
 
         <div className="lg:col-span-2">
           <h4 className="font-heading text-base font-semibold uppercase tracking-wider text-white">Company</h4>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link data-testid="footer-home-link" href="/" className="transition-colors hover:text-white">Home</Link></li>
-            <li><Link data-testid="footer-about-link" href="/about" className="transition-colors hover:text-white">About Us</Link></li>
-            <li><Link data-testid="footer-products-link" href="/products" className="transition-colors hover:text-white">Products</Link></li>
-            <li><Link data-testid="footer-contact-link" href="/contact" className="transition-colors hover:text-white">Contact</Link></li>
+          <ul className="mt-4 space-y-1 text-sm md:space-y-2.5">
+            <li><Link data-testid="footer-home-link" href="/" className="inline-block py-1.5 md:py-0 transition-colors hover:text-white">Home</Link></li>
+            <li><Link data-testid="footer-about-link" href="/about" className="inline-block py-1.5 md:py-0 transition-colors hover:text-white">About Us</Link></li>
+            <li><Link data-testid="footer-products-link" href="/products" className="inline-block py-1.5 md:py-0 transition-colors hover:text-white">Products</Link></li>
+            <li><Link data-testid="footer-contact-link" href="/contact" className="inline-block py-1.5 md:py-0 transition-colors hover:text-white">Contact</Link></li>
           </ul>
         </div>
 
         <div className="lg:col-span-3">
           <h4 className="font-heading text-base font-semibold uppercase tracking-wider text-white">Products</h4>
-          <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2.5 text-sm">
+          <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-1 text-sm md:gap-y-2.5">
             {PRODUCTS.slice(0, 8).map((p) => (
               <li key={p.id}>
-                <Link data-testid={`footer-product-${p.id}`} href={`/products/${p.id}`} className="transition-colors hover:text-white">
+                <Link data-testid={`footer-product-${p.id}`} href={`/products/${p.id}`} className="inline-block py-1.5 md:py-0 transition-colors hover:text-white">
                   {p.name}
                 </Link>
               </li>
@@ -46,7 +46,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="lg:col-span-3">
+        <div className="col-span-2 md:col-span-1 lg:col-span-3">
           <h4 className="font-heading text-base font-semibold uppercase tracking-wider text-white">Contact</h4>
           <ul className="mt-4 space-y-3 text-sm">
             {COMPANY.phones.map((p) => (
@@ -74,7 +74,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 py-5 text-center text-xs text-blue-200/70">
+      <div className="border-t border-white/10 px-5 pb-20 pt-5 sm:pb-5 text-center text-xs text-blue-200/70">
         © {new Date().getFullYear()} {COMPANY.name}. All rights reserved. · {COMPANY.website}
       </div>
     </footer>
