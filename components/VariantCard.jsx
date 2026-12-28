@@ -13,7 +13,7 @@ export default function VariantCard({ productId, variant, groupName }) {
       <div className="product-tile relative aspect-square overflow-hidden">
         <img
           src={variant.image}
-          alt={`${variant.name} tube fitting – Win Process Control Engineering`}
+          alt={`${variant.name} – Win Process Control Engineering`}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />

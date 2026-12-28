@@ -20,7 +20,7 @@ export default function MobileProductTree({ onNavigate }) {
                   className="flex items-center gap-2 py-2.5 text-sm text-foreground/80"
                 >
                   {p.name}
-                  {p.variants && <span className="font-tech rounded-full bg-primary/10 px-1.5 py-px text-[10px] font-semibold text-primary">{p.variants.length} types</span>}
+                  {p.variants && !p.hideVariantCount && <span className="font-tech rounded-full bg-primary/10 px-1.5 py-px text-[10px] font-semibold text-primary">{p.variants.length} types</span>}
                 </Link>
               </li>
             ))}

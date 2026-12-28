@@ -15,10 +15,10 @@ function VariantRange({ product }) {
         <Reveal>
           <p className="font-tech text-xs uppercase tracking-[0.3em] text-primary">Complete Range</p>
           <h2 className="font-heading mt-3 text-3xl font-bold tracking-tight text-foreground">
-            {product.variants.length} types of {product.name.toLowerCase()}
+            {product.name} range
           </h2>
           <p className="mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">
-            Every type is available in all WIN-LOK tube sizes, materials and thread forms. Open any item for its full specification.
+            Available in all standard {product.brand} sizes, materials and thread forms. Open any item for its full specification.
           </p>
         </Reveal>
         {product.variantGroups.map((g) => {
