@@ -10,16 +10,15 @@ import ProductCard from "@/components/ProductCard";
 import Counter from "@/components/Counter";
 
 const WHY_ICONS = [Layers, Gauge, PenTool, Ruler];
-const HERO_PRODUCTS = ["manifold-valves", "needle-valves", "tube-fittings"].map((id) => PRODUCTS.find((p) => p.id === id));
 
 const Hero = () => {
   const { openEnquiry } = useEnquiry();
   return (
-    <section data-testid="home-hero" className="hero-gradient relative overflow-hidden pt-[72px] text-white md:pt-[104px]">
-      <img src={IMAGES.hero} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-soft-light" />
-      <div className="absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-12 lg:pb-28 lg:pt-20">
-        <div className="lg:col-span-7">
+    <section data-testid="home-hero" className="relative overflow-hidden bg-[#0D2052] pt-[72px] text-white md:pt-[104px]">
+      <img src={IMAGES.hero} alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-y-0 right-0 h-full w-full object-cover object-[56%_50%] lg:w-[80%] lg:object-[40%_50%]" />
+      <div className="absolute inset-y-0 right-0 w-full bg-gradient-to-b from-[#0D2052]/95 via-[#0D2052]/75 to-[#0D2052]/60 lg:w-[80%] lg:bg-gradient-to-r lg:from-[#0D2052] lg:via-[#0D2052]/45 lg:to-transparent" />
+      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-6 sm:pt-14 lg:pb-32 lg:pt-24">
+        <div className="max-w-2xl">
           <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="font-tech flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-blue-100">
             <span className="h-px w-10 bg-blue-100/70" /> Chennai · Est. {COMPANY.established}
           </motion.p>
@@ -67,21 +66,6 @@ const Hero = () => {
             ))}
           </motion.div>
         </div>
-        <div className="relative hidden h-[440px] lg:col-span-5 lg:block">
-          {HERO_PRODUCTS.map((p, i) => (
-            <motion.div
-              key={p.id}
-              initial={{ opacity: 0, y: 30, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.3 + i * 0.15 }}
-              className={`hex-clip absolute bg-white shadow-2xl ${
-                i === 0 ? "left-0 top-0 h-56 w-56" : i === 1 ? "right-0 top-16 h-64 w-64" : "bottom-0 left-12 h-52 w-52"
-              }`}
-            >
-              <img src={p.image} alt={p.name} className="h-full w-full object-cover" />
-            </motion.div>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -105,8 +89,8 @@ const Stats = () => (
   <section data-testid="home-stats" className="mx-auto max-w-7xl px-5 pt-12 sm:px-6 md:pt-20">
     <div className="grid grid-cols-2 gap-x-4 gap-y-8 rounded-2xl bg-[hsl(var(--brand-deep))] px-5 py-8 text-white sm:gap-6 sm:px-6 sm:py-10 md:grid-cols-4 md:px-10">
       {[
-        { value: 15, suffix: "+", label: "Product Lines" },
-        { value: 9, suffix: "", label: "Industries Served" },
+        { value: PRODUCTS.length, suffix: "", label: "Product Lines" },
+        { value: INDUSTRIES.length, suffix: "", label: "Industries Served" },
         { value: 60000, suffix: " PSI", label: "Max. Fitting Rating" },
         { value: 2018, suffix: "", label: "Established", plain: true },
       ].map((s, i) => (
@@ -168,7 +152,7 @@ const WhyUs = () => (
         </div>
       </Reveal>
       <Reveal delay={0.15} className="relative">
-        <img src={IMAGES.workshop} alt="CNC machining of a stainless steel valve body" className="h-64 w-full sm:h-[460px] rounded-3xl object-cover" />
+        <img src={IMAGES.workshop} alt="CNC milling of a metal part under coolant" className="h-64 w-full sm:h-[460px] rounded-3xl object-cover" />
         <div className="absolute -bottom-6 -left-6 hidden rounded-2xl border border-border bg-card p-5 shadow-2xl md:block">
           <p className="font-tech text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Materials of construction</p>
           <p className="mt-2 max-w-xs text-sm font-medium text-foreground">{MATERIALS.join(" · ")}</p>

@@ -68,7 +68,8 @@ A pure Next.js app like this hosts best on **Vercel** (free tier available):
    (needed only if you want the enquiry form to send real emails).
 4. Click **Deploy**. You get a public `https://your-project.vercel.app` link.
 5. (Optional) Add your own domain (e.g. `winprocess.in`) in
-   **Settings → Domains**.
+   **Settings → Domains**, then set `NEXT_PUBLIC_SITE_URL` to it (for example
+   `https://www.winprocess.in`) and redeploy.
 
 > Netlify also works (it supports Next.js). The steps are similar: import the
 > repo, add the environment variables, deploy.
@@ -86,6 +87,7 @@ locally and in your host's dashboard (Vercel/Netlify) for production.
 | `OWNER_EMAIL`     | Where enquiry emails are delivered (comma-separate for several)   |
 | `EMAIL_FROM`      | Sender address on a domain verified in Resend, e.g. `enquiry@winprocess.in` |
 | `EMAIL_FROM_NAME` | Sender name — `Win Process Control Engineering`                   |
+| `NEXT_PUBLIC_SITE_URL` | Public address used in link previews and the sitemap (optional) |
 
 The visitor's email (if they give one) is set as **Reply-To**, so you can just hit reply.
 `EMERGENT_EMAIL_KEY` still works as a fallback if you have one.
@@ -118,5 +120,5 @@ app/
 components/                # Header, Footer, cards, modal, WhatsApp, views, ...
 context/                   # theme + enquiry modal state
 data/site.js               # all company + product content
-public/                    # images, brochure, icons, robots.txt, sitemap.xml
+public/                    # images, brochure, icons, llms.txt
 ```

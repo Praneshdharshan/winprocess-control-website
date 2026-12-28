@@ -23,12 +23,12 @@ export default function AboutView() {
         title={<>Engineering quality since <span className="text-blue-200">{COMPANY.established}</span></>}
         text={`${COMPANY.name} specialises in the design, development, production and marketing of high quality instrumentation valves and fittings for high pressure, temperature and vacuum applications.`}
         image={IMAGES.hero}
-        imageAlt="Petrochemical plant pipework"
+        imageAlt="Refinery at dusk"
       />
 
       <section className="mx-auto grid max-w-7xl gap-10 lg:gap-14 px-5 py-14 sm:px-6 md:py-24 lg:grid-cols-2 lg:items-center">
         <Reveal>
-          <img src={IMAGES.workshop} alt="Precision machining at Win Process Control Engineering" className="h-64 w-full sm:h-[440px] rounded-3xl object-cover" />
+          <img src={IMAGES.workshop} alt="CNC milling of a metal part under coolant" className="h-64 w-full sm:h-[440px] rounded-3xl object-cover" />
         </Reveal>
         <Reveal delay={0.1}>
           <p className="font-tech text-xs uppercase tracking-[0.3em] text-primary">Our Story</p>

@@ -1,8 +1,6 @@
 # Replacing the AI product photos with real ones
 
-Most product images are 3D renders with the WIN brand marking on the part (needle, gate, non return,
-relief valve, valve fittings, tube, pipe and high pressure fittings, condensate pot). The rest are older
-AI-generated images. To use real photos of
+All product images are 3D renders with the WIN brand marking on the part. To use real photos of
 your own parts — just **save the new photo with the same file name in the same
 folder** and redeploy. No code changes needed.
 
@@ -15,12 +13,13 @@ folder** and redeploy. No code changes needed.
 
 ## All product photo files
 Main products (`public/images/products/`): manifold-valves, ball-valves, needle-valves,
-globe-valve, gate-valve, non-return-valve, tube-fittings, pipe-fittings,
+globe-valve, gate-valve, non-return-valve, tube-fittings, pipe-fittings, relief-valves,
 high-pressure-fittings, valve-fittings, quick-release-coupling, condensate-seal-pot,
 air-header, syphon, thermowells.
 
 Tube fittings range (`public/images/products/tube-fittings/`): one file per fitting,
 named after the fitting (e.g. `male-connector.jpg`, `union-elbow.jpg`).
 
-Site photos (`public/images/`): `workshop.jpg` (your own machine shop / CNC — a real photo
-here builds the most trust), `hero-refinery.jpg` (background, stock is fine).
+Site photos (`public/images/`) are real photographs from Pexels, free for commercial use:
+`hero-refinery.jpg` (pexels.com/photo/32399141, Igor Passchier) and `workshop.jpg`
+(pexels.com/photo/8956445). A photo of your own workshop in place of `workshop.jpg` builds more trust.

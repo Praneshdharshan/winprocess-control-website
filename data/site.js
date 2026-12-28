@@ -1,7 +1,10 @@
 import { TUBE_FITTINGS, TUBE_FITTING_GROUPS } from "./tubeFittings";
 import { PIPE_FITTINGS, PIPE_FITTING_GROUPS } from "./pipeFittings";
+import { asset } from "@/lib/asset";
 
-export const SITE_URL = "https://www.winprocess.in";
+// The address used in search results, link previews and the sitemap.
+// Once www.winprocess.in is connected in Vercel, set NEXT_PUBLIC_SITE_URL=https://www.winprocess.in there.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://winprocess-control-website.vercel.app";
 
 export const COMPANY = {
   name: "Win Process Control Engineering",
@@ -43,11 +46,11 @@ export const INDUSTRIES = ["Petrochemical", "Semiconductor", "Energy", "Food", "
 export const MATERIALS = ["Stainless Steel", "Carbon Steel", "Alloy Steel", "Nickel Alloy", "Brass", "Bronze"];
 
 export const IMAGES = {
-  hero: "/images/hero-refinery.jpg",
-  workshop: "/images/workshop.jpg",
-  logo: "/images/brand/logo.png",
-  logoMark: "/images/brand/logo-mark.png",
-  brochure: "/Win-Process-Control-Engineering-Brochure.pdf",
+  hero: asset("/images/hero-refinery.jpg"),
+  workshop: asset("/images/workshop.jpg"),
+  logo: asset("/images/brand/logo.png"),
+  logoMark: asset("/images/brand/logo-mark.png"),
+  brochure: asset("/Win-Process-Control-Engineering-Brochure.pdf"),
 };
 
 export const CATEGORIES = ["All", "Valves", "Tube & High Pressure Fittings", "Instrumentation & Engineering Products"];
@@ -60,7 +63,7 @@ export const PRODUCTS = [
     name: "Manifold Valves",
     brand: "WIN-VAL",
     category: "Valves",
-    image: "/images/products/manifold-valves.jpg",
+    image: asset("/images/products/manifold-valves.jpg"),
     description: "2-way, 3-way and 5-way instrumentation manifolds for pressure and differential pressure transmitter hook-ups.",
     overview:
       "Our manifold valves combine block, equalise and vent functions in a single compact body, reducing leak paths and installation time for pressure and DP transmitters. Available in direct and remote mounting styles across a wide range of materials.",
@@ -78,7 +81,7 @@ export const PRODUCTS = [
     name: "Ball Valves",
     brand: "WIN-VAL",
     category: "Valves",
-    image: "/images/products/ball-valves.jpg",
+    image: asset("/images/products/ball-valves.jpg"),
     description: "Bar stock and investment cast ball valves in 2-piece and 3-piece designs for quarter-turn shut-off.",
     overview:
       "Quarter-turn ball valves offering bubble-tight shut-off for gas and liquid service. Bar stock and IC body options in 2PC / 3PC designs, with lever handles and a wide choice of end connections including tube OD.",
@@ -96,7 +99,7 @@ export const PRODUCTS = [
     name: "Needle Valves",
     brand: "WIN-VAL",
     category: "Valves",
-    image: "/images/products/needle-valves.jpg",
+    image: asset("/images/products/needle-valves.jpg"),
     description: "Bar stock needle valves for fine flow regulation and positive shut-off in high pressure instrument lines.",
     overview:
       "Precision bar stock needle valves for throttling and shut-off duty on instrumentation, sampling and gauge lines. Straight and angle patterns, available in imperial and metric tube OD sizes with multiple thread standards.",
@@ -115,7 +118,7 @@ export const PRODUCTS = [
     name: "Globe Valve",
     brand: "WIN-VAL",
     category: "Valves",
-    image: "/images/products/globe-valve.jpg",
+    image: asset("/images/products/globe-valve.jpg"),
     description: "Forged body globe valves with screwed bonnet and OS&Y bonnet for regulating and isolation duty.",
     overview:
       "Forged body globe valves in screwed bonnet and outside-screw-and-yoke (OS&Y) bonnet constructions. Offered with threaded ends across pressure classes from #800 to #4500.",
@@ -133,7 +136,7 @@ export const PRODUCTS = [
     name: "Gate Valve",
     brand: "WIN-VAL",
     category: "Valves",
-    image: "/images/products/gate-valve.jpg",
+    image: asset("/images/products/gate-valve.jpg"),
     description: "Cast body screwed bonnet gate valves for full-bore on/off isolation.",
     overview:
       "Casting body gate valves with screwed bonnet and rising stem for full-bore, low pressure-drop isolation. Available in stainless steel, carbon steel and bronze with threaded ends.",
@@ -151,7 +154,7 @@ export const PRODUCTS = [
     name: "Non Return Valve",
     brand: "WIN-VAL",
     category: "Valves",
-    image: "/images/products/non-return-valve.jpg",
+    image: asset("/images/products/non-return-valve.jpg"),
     description: "Inline non-return (check) valves preventing reverse flow in high pressure instrumentation lines.",
     overview:
       "Compact inline check valves that allow flow in one direction and close automatically against reverse flow. Suitable for high pressure duty with a low cracking pressure.",
@@ -169,7 +172,7 @@ export const PRODUCTS = [
     name: "Relief Valves",
     brand: "WIN-VAL",
     category: "Valves",
-    image: "/images/products/relief-valves.jpg",
+    image: asset("/images/products/relief-valves.jpg"),
     description: "Spring-loaded relief valves with externally adjustable set pressure, to protect lines and equipment from over-pressure.",
     overview:
       "Relief valves protect instrumentation lines, pumps and vessels by opening when the system pressure reaches the set pressure and closing again once it returns to normal. The set pressure is adjusted from outside the valve and can be lock-wired. Tell us your set pressure, media and connection size and we will supply the right spring and seal.",
@@ -190,7 +193,7 @@ export const PRODUCTS = [
     name: "Valve Fittings",
     brand: "WIN-FIT",
     category: "Valves",
-    image: "/images/products/valve-fittings.jpg",
+    image: asset("/images/products/valve-fittings.jpg"),
     description: "Sealant injectors, check valves and vent & drain plugs for valve maintenance and high pressure service.",
     overview:
       "Valve accessories for maintenance and protection: sealant injection fittings, inline check valves and vent & drain plugs, machined in stainless, carbon, alloy and nickel alloy steels for 10000 PSI service.",
@@ -208,7 +211,7 @@ export const PRODUCTS = [
     name: "Quick Release Coupling",
     brand: "WIN-FIT",
     category: "Valves",
-    image: "/images/products/quick-release-coupling.jpg",
+    image: asset("/images/products/quick-release-coupling.jpg"),
     description: "Single check and double check quick release couplings for fast, tool-free line connection.",
     overview:
       "Quick release couplings in single check and double check configurations allow rapid connection and disconnection of fluid lines without tools or spillage.",
@@ -226,7 +229,7 @@ export const PRODUCTS = [
     name: "Tube Fittings",
     brand: "WIN-LOK",
     category: "Tube & High Pressure Fittings",
-    image: "/images/products/tube-fittings.jpg",
+    image: asset("/images/products/tube-fittings.jpg"),
     description: "Double ferrule compression tube fittings – connectors, unions, elbows, tees, crosses, plugs and caps.",
     overview:
       "WIN-LOK double ferrule tube fittings provide a leak-tight, torque-free seal on instrumentation tubing. The complete range covers male and female connectors, unions, bulkhead unions, crosses, elbows, tees, tube plugs and caps.",
@@ -247,7 +250,7 @@ export const PRODUCTS = [
     name: "Pipe Fittings",
     brand: "WIN-FIT",
     category: "Instrumentation & Engineering Products",
-    image: "/images/products/pipe-fittings.jpg",
+    image: asset("/images/products/pipe-fittings.jpg"),
     description: "Threaded and socket weld pipe fittings – half, full and reducer couplings, elbows, equal and unequal tees, crosses and 3-piece unions.",
     overview:
       "High pressure pipe fittings machined from certified bar stock: half, full and reducer couplings, elbows, equal and unequal tees, crosses and 3-piece unions, in all common thread forms.",
@@ -268,7 +271,7 @@ export const PRODUCTS = [
     name: "High Pressure Fittings",
     brand: "WIN-LOK",
     category: "Tube & High Pressure Fittings",
-    image: "/images/products/high-pressure-fittings.jpg",
+    image: asset("/images/products/high-pressure-fittings.jpg"),
     description: "Coned-and-threaded elbows, tees, crosses and adapters for ultra high pressure tube connections.",
     overview:
       "Block-style elbows, tees and crosses and straight adapters with UNF or metric coned-and-threaded connections for ultra high pressure service up to 60000 PSI, suitable for tube connections from 1/4\" to 3/4\".",
@@ -286,7 +289,7 @@ export const PRODUCTS = [
     name: "Condensate / Seal Pot",
     brand: "WIN-FIT",
     category: "Instrumentation & Engineering Products",
-    image: "/images/products/condensate-seal-pot.jpg",
+    image: asset("/images/products/condensate-seal-pot.jpg"),
     description: "3-way and 4-way condensate pots and seal pots for steam and DP flow measurement installations.",
     overview:
       "Condensate pots and seal pots maintain a constant liquid head in impulse lines on steam and condensing vapour services, protecting transmitters from high temperature and ensuring accurate DP measurement.",
@@ -304,7 +307,7 @@ export const PRODUCTS = [
     name: "Air Header",
     brand: "WIN-FIT",
     category: "Instrumentation & Engineering Products",
-    image: "/images/products/air-header.jpg",
+    image: asset("/images/products/air-header.jpg"),
     description: "Instrument air distribution headers from bar stock or seamless pipe with needle or ball valve outlets.",
     overview:
       "Instrument air headers distribute clean, dry air to multiple field instruments from a single supply. Built from bar stock or seamless pipe with threaded, socket welded or flanged inlets and needle or ball valve outlets and drains.",
@@ -321,7 +324,7 @@ export const PRODUCTS = [
     name: "Syphon",
     brand: "WIN-FIT",
     category: "Instrumentation & Engineering Products",
-    image: "/images/products/syphon.jpg",
+    image: asset("/images/products/syphon.jpg"),
     description: "U-bend and Q-bend (pigtail) syphons to protect pressure gauges from steam and hot media.",
     overview:
       "Gauge syphons trap condensate to isolate pressure gauges and switches from high temperature steam and hot vapours. Available in U-bend and Q-bend (pigtail) forms from seamless pipe.",
@@ -339,7 +342,7 @@ export const PRODUCTS = [
     name: "Thermowells",
     brand: "WIN-FIT",
     category: "Instrumentation & Engineering Products",
-    image: "/images/products/thermowells.jpg",
+    image: asset("/images/products/thermowells.jpg"),
     description: "Threaded, flanged and weld-in thermowells protecting temperature sensors in process streams.",
     overview:
       "Thermowells are tubular fittings used to protect temperature sensors installed in industrial processes. A thermowell consists of a tube closed at one end and mounted in the process stream; the thermometer, thermocouple or RTD is inserted into the open end. Manufactured to customer drawings in threaded, flanged and weld-in styles.",
