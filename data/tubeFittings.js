@@ -1,4 +1,4 @@
-// WIN-LOK Tube Fittings – complete range of 27 fitting types.
+// WIN-LOK Tube Fittings – complete range.
 // Edit text here to change what the family page, detail pages, mega-menu and enquiry form show.
 
 const IMG = (id) => `/images/products/tube-fittings/${id}.jpg`;

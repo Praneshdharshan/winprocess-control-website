@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
       data-testid={`product-card-${product.id}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10"
     >
-      <Link href={href} data-testid={`product-image-link-${product.id}`} className="product-tile relative block aspect-[4/3] overflow-hidden">
+      <Link href={href} data-testid={`product-image-link-${product.id}`} className="product-tile relative block aspect-square overflow-hidden">
         <img
           src={product.image}
           alt={`${product.name} manufactured by Win Process Control Engineering`}
@@ -23,7 +23,7 @@ export default function ProductCard({ product }) {
         <span className="font-tech absolute left-3 top-3 rounded-full bg-secondary px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-secondary-foreground">
           {product.brand}
         </span>
-        {product.variants && (
+        {product.variants && !product.hideVariantCount && (
           <span data-testid={`product-variant-count-${product.id}`} className="font-tech absolute right-3 top-3 rounded-full bg-primary px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary-foreground">
             {product.variants.length} types
           </span>

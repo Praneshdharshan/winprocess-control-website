@@ -28,7 +28,7 @@ export default function ProductsMegaMenu({ onNavigate }) {
                       className="inline-flex items-center gap-1.5 py-1 text-sm text-foreground/80 transition-colors hover:text-primary"
                     >
                       {p.name}
-                      {p.variants && <span className="font-tech rounded-full bg-primary/10 px-1.5 py-px text-[10px] font-semibold text-primary">{p.variants.length}</span>}
+                      {p.variants && !p.hideVariantCount && <span className="font-tech rounded-full bg-primary/10 px-1.5 py-px text-[10px] font-semibold text-primary">{p.variants.length}</span>}
                     </Link>
                   </li>
                 ))}
@@ -37,12 +37,13 @@ export default function ProductsMegaMenu({ onNavigate }) {
           );
         })}
 
+        <div className="col-span-6 space-y-4">
         {families.map((f) => (
-          <div key={f.id} className="col-span-6 rounded-2xl border border-border bg-muted/40 p-5" data-testid={`mega-range-${f.id}`}>
+          <div key={f.id} className="rounded-2xl border border-border bg-muted/40 p-5" data-testid={`mega-range-${f.id}`}>
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-tech text-[11px] uppercase tracking-[0.25em] text-primary">
-                  {f.brand} · {f.variants.length} types
+                  {f.brand}
                 </p>
                 <h4 className="font-heading mt-1 text-sm font-bold text-foreground">{f.name} range</h4>
               </div>
@@ -66,6 +67,7 @@ export default function ProductsMegaMenu({ onNavigate }) {
             </ul>
           </div>
         ))}
+        </div>
       </div>
     </div>
   );

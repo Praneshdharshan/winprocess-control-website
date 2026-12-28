@@ -9,10 +9,11 @@
 - Globe Valve: forged body, screwed bonnet & OS&Y bonnet
 - Gate Valve: cast body, screwed bonnet
 - Non Return Valve: inline check valves
-- Tube Fittings (27 types, each with its own page at /products/tube-fittings/<type>): Male/Female Connector, Bulkhead Male/Female Connector, Equal/Unequal/Bulkhead Union, Equal Union Cross, Male/Female/Union/Bulkhead Union Elbow, Equal/Unequal Tee, Male/Female Branch Tee, Male/Female Run Tee, Male/Female/Tube Adaptor, Plain Connector, Tube Cap, Tube Plug, Nut, Single Ferrule, Double Ferrule
-- Pipe Fittings: couplings, elbows, tees, crosses, unions, nipples, adaptors
-- High Pressure Fittings: coned-and-threaded elbows, tees and crosses
-- Valve Fittings: sealant injectors, check valves, drain plugs
+- Tube Fittings (each type with its own page at /products/tube-fittings/<type>): Male/Female Connector, Bulkhead Male/Female Connector, Equal/Unequal/Bulkhead Union, Equal Union Cross, Male/Female/Union/Bulkhead Union Elbow, Equal/Unequal Tee, Male/Female Branch Tee, Male/Female Run Tee, Male/Female/Tube Adaptor, Plain Connector, Tube Cap, Tube Plug, Nut, Single Ferrule, Double Ferrule
+- Pipe Fittings (each type with its own page at /products/pipe-fittings/<type>): half, full and reducer couplings, elbow, equal and unequal tee, cross, 3-piece union
+- High Pressure Fittings: coned-and-threaded elbows, tees, crosses and adapters
+- Valve Fittings: sealant injectors, check valves, vent & drain plugs
+- Relief Valves: spring-loaded, set pressure to requirement
 - Quick Release Coupling: single check / double check
 - Condensate / Seal Pot: 3-way and 4-way
 - Air Header: bar stock and seamless pipe instrument air distribution headers
@@ -20,7 +21,7 @@
 - Thermowells: threaded, flanged and weld-in, made to drawing
 
 ## Materials
-Stainless steel, carbon steel, alloy steel, nickel alloy, brass, bronze, CF8M / CF8.
+Stainless steel, carbon steel, alloy steel, nickel alloy, brass, bronze.
 
 ## Industries served
 Petrochemical, semiconductor, energy, food, biotechnology, pharmaceutical, defence, pulp & paper, mining.

@@ -1,6 +1,8 @@
 # Replacing the AI product photos with real ones
 
-The current product images are AI-generated. Replace them with real photos of
+Most product images are 3D renders with the WIN brand marking on the part (needle, gate, non return,
+relief valve, valve fittings, tube, pipe and high pressure fittings, condensate pot). The rest are older
+AI-generated images. To use real photos of
 your own parts — just **save the new photo with the same file name in the same
 folder** and redeploy. No code changes needed.
 
@@ -10,17 +12,6 @@ folder** and redeploy. No code changes needed.
 - Part fills ~70% of the frame, shot slightly from above (about 30°)
 - Square crop, at least **1200 × 1200 px**, saved as `.jpg`
 - Clean fingerprints off polished SS before shooting
-
-## Fix first (these look wrong / unrealistic)
-| File | Problem |
-|------|---------|
-| `public/images/products/tube-fittings/double-ferrule.jpg` | Shows two plain rings — a real set is a tapered front ferrule + short back ferrule |
-| `public/images/products/tube-fittings/tube-plug.jpg` | Looks like a nozzle, not a tube plug |
-| `public/images/products/non-return-valve.jpg` | Dark, unclear black parts — doesn't look like an SS check valve |
-| `public/images/products/valve-fittings.jpg` | Random mix of parts, nothing recognisable |
-| `public/images/products/high-pressure-fittings.jpg` | Brass/zinc blocks — show your SS high-pressure elbow/tee/cross |
-| `public/images/products/thermowells.jpg` | Odd brass/gold pieces mixed in |
-| `public/images/products/tube-fittings/male-run-tee.jpg`, `bulkhead-male-connector.jpg`, `equal-tee.jpg`, `male-branch-tee.jpg` | Fake engraved text ("316SS 5000 PSI") that doesn't match your ratings |
 
 ## All product photo files
 Main products (`public/images/products/`): manifold-valves, ball-valves, needle-valves,

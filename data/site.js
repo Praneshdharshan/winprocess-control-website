@@ -1,4 +1,5 @@
 import { TUBE_FITTINGS, TUBE_FITTING_GROUPS } from "./tubeFittings";
+import { PIPE_FITTINGS, PIPE_FITTING_GROUPS } from "./pipeFittings";
 
 export const SITE_URL = "https://www.winprocess.in";
 
@@ -33,13 +34,13 @@ export const COMPANY = {
 
 export const BRANDS = [
   { id: "win-val", name: "WIN-VAL", title: "Instrumentation Valves", text: "Manifold, ball, needle, globe, gate and non-return valves in bar stock and forged construction." },
-  { id: "win-lok", name: "WIN-LOK", title: "Tube & Pipe Fittings", text: "Double ferrule tube fittings, threaded pipe fittings, high pressure and valve fittings." },
-  { id: "win-fit", name: "WIN-FIT", title: "Engineering Components", text: "Condensate pots, air headers, syphons, thermowells and quick release couplings." },
+  { id: "win-lok", name: "WIN-LOK", title: "Tube & Pipe Fittings", text: "Double ferrule tube fittings, threaded pipe fittings and high pressure fittings." },
+  { id: "win-fit", name: "WIN-FIT", title: "Instrumentation & Engineering Products", text: "Condensate pots, air headers, syphons, thermowells, valve fittings and quick release couplings." },
 ];
 
 export const INDUSTRIES = ["Petrochemical", "Semiconductor", "Energy", "Food", "Biotechnology", "Pharmaceutical", "Defence", "Pulp & Paper", "Mining"];
 
-export const MATERIALS = ["Stainless Steel", "Carbon Steel", "Alloy Steel", "Nickel Alloy", "Brass", "Bronze", "CF8M / CF8"];
+export const MATERIALS = ["Stainless Steel", "Carbon Steel", "Alloy Steel", "Nickel Alloy", "Brass", "Bronze"];
 
 export const IMAGES = {
   hero: "/images/hero-refinery.jpg",
@@ -49,7 +50,7 @@ export const IMAGES = {
   brochure: "/Win-Process-Control-Engineering-Brochure.pdf",
 };
 
-export const CATEGORIES = ["All", "Valves", "Tube & Pipe Fittings", "Engineering Components"];
+export const CATEGORIES = ["All", "Valves", "Tube & Pipe Fittings", "Instrumentation & Engineering Products"];
 
 const SS_CS_AS_NI = ["Stainless Steel", "Carbon Steel", "Alloy Steel", "Nickel Alloy"];
 
@@ -83,7 +84,7 @@ export const PRODUCTS = [
       "Quarter-turn ball valves offering bubble-tight shut-off for gas and liquid service. Bar stock and IC body options in 2PC / 3PC designs, with lever handles and a wide choice of end connections including tube OD.",
     specs: [
       ["Type", "Bar Stock & IC, 2PC / 3PC Design"],
-      ["M.O.C", "Stainless Steel / Carbon Steel / Alloy Steel / Brass / CF8M / CF8"],
+      ["M.O.C", "Stainless Steel / Carbon Steel / Alloy Steel / Brass"],
       ["Size", '1/4" to 2"'],
       ["End Connections", "NPT / BSP / BSPT / Tube OD / SW"],
       ["Pressure Rating", "1000 PSI to 10000 PSI"],
@@ -102,9 +103,10 @@ export const PRODUCTS = [
     specs: [
       ["Type", "Bar Stock"],
       ["M.O.C", "Stainless Steel / Carbon Steel / Alloy Steel / Brass / Nickel Alloy"],
-      ["Size", '1/8" to 1" OD & 4 mm to 25 mm OD'],
+      ["Size (Tube OD)", '1/8" to 1" & 4 mm to 25 mm'],
+      ["Size (Threaded & Socket Weld)", '1/8" to 2" NB'],
       ["End Connections", "NPT / BSP / BSPT / SW / Tube OD / UNF / Metric"],
-      ["Pressure Rating", "15000 PSI"],
+      ["Pressure Rating", "1000 PSI to 20000 PSI"],
     ],
     applications: ["Gauge & transmitter isolation", "Flow regulation", "Sampling & drain lines", "Hydraulic test rigs"],
   },
@@ -116,12 +118,12 @@ export const PRODUCTS = [
     image: "/images/products/globe-valve.jpg",
     description: "Forged body globe valves with screwed bonnet and OS&Y bonnet for regulating and isolation duty.",
     overview:
-      "Forged body globe valves in screwed bonnet and outside-screw-and-yoke (OS&Y) bonnet constructions. Offered in screwed, socket weld and butt weld ends across pressure classes from #800 to #4500.",
+      "Forged body globe valves in screwed bonnet and outside-screw-and-yoke (OS&Y) bonnet constructions. Offered with threaded ends across pressure classes from #800 to #4500.",
     specs: [
       ["Type", "Forged Body – Screwed Bonnet & OS&Y Bonnet"],
       ["M.O.C", SS_CS_AS_NI.join(" / ")],
       ["Size", "15 NB to 50 NB"],
-      ["End Connections", "Screwed / Socket Welded / Butt Welded"],
+      ["End Connections", "Threaded"],
       ["Pressure Rating", "Class #800 to #4500"],
     ],
     applications: ["Steam & condensate lines", "Process piping", "Boiler feed", "High pressure utilities"],
@@ -134,12 +136,12 @@ export const PRODUCTS = [
     image: "/images/products/gate-valve.jpg",
     description: "Cast body screwed bonnet gate valves for full-bore on/off isolation.",
     overview:
-      "Casting body gate valves with screwed bonnet and rising stem for full-bore, low pressure-drop isolation. Available in stainless steel, carbon steel and bronze with screwed, socket weld or butt weld ends.",
+      "Casting body gate valves with screwed bonnet and rising stem for full-bore, low pressure-drop isolation. Available in stainless steel, carbon steel and bronze with threaded ends.",
     specs: [
       ["Type", "Casting Body – Screwed Bonnet"],
       ["M.O.C", "Stainless Steel / Carbon Steel / Bronze"],
       ["Size", "15 NB to 50 NB"],
-      ["End Connections", "Screwed / Socket Welded / Butt Welded"],
+      ["End Connections", "Threaded"],
       ["Pressure Rating", "Class #800"],
     ],
     applications: ["Water & utility isolation", "Process piping", "Fire water lines", "Plant utilities"],
@@ -152,15 +154,69 @@ export const PRODUCTS = [
     image: "/images/products/non-return-valve.jpg",
     description: "Inline non-return (check) valves preventing reverse flow in high pressure instrumentation lines.",
     overview:
-      "Compact inline check valves that allow flow in one direction and close automatically against reverse flow. Suitable for very high pressure duty with a low cracking pressure.",
+      "Compact inline check valves that allow flow in one direction and close automatically against reverse flow. Suitable for high pressure duty with a low cracking pressure.",
     specs: [
-      ["Type", "Online (Inline)"],
+      ["Type", "Inline"],
       ["M.O.C", "Stainless Steel / Carbon Steel / Alloy Steel / Brass"],
       ["Size", '1/4" to 2"'],
       ["End Connections", "NPT / BSP / BSPT / Tube OD / SW"],
-      ["Pressure Rating", "20000 PSI · Cracking Pressure 1 kg/cm²"],
+      ["Pressure Rating", "10000 PSI · Cracking Pressure 1 kg/cm²"],
     ],
     applications: ["Pump discharge protection", "Compressor lines", "Sampling systems", "Hydraulic circuits"],
+  },
+  {
+    id: "relief-valves",
+    name: "Relief Valves",
+    brand: "WIN-VAL",
+    category: "Valves",
+    image: "/images/products/relief-valves.jpg",
+    description: "Spring-loaded relief valves that open automatically to protect lines and equipment from over-pressure.",
+    overview:
+      "Relief valves protect instrumentation lines, pumps and vessels by opening when the system pressure reaches the set pressure and closing again once it returns to normal. Share your set pressure, media and connection size and we will confirm the right valve.",
+    specs: [
+      ["Type", "Spring Loaded"],
+      ["M.O.C", "On request"],
+      ["Size", "On request"],
+      ["End Connections", "On request"],
+      ["Set Pressure", "As per customer requirement"],
+    ],
+    applications: ["Pump & compressor protection", "Hydraulic test rigs", "Gas cylinder panels", "Pressure vessels"],
+  },
+  {
+    id: "valve-fittings",
+    name: "Valve Fittings",
+    brand: "WIN-FIT",
+    category: "Valves",
+    image: "/images/products/valve-fittings.jpg",
+    description: "Sealant injectors, check valves and vent & drain plugs for valve maintenance and high pressure service.",
+    overview:
+      "Valve accessories for maintenance and protection: sealant injection fittings, inline check valves and vent & drain plugs, machined in stainless, carbon, alloy and nickel alloy steels for 10000 PSI service.",
+    specs: [
+      ["Type", "Sealant Injector / Check Valve / Vent & Drain Plug"],
+      ["M.O.C", SS_CS_AS_NI.join(" / ")],
+      ["Size", '1/8" to 1"'],
+      ["End Connections", "NPT / BSP / BSPT / UNF / Metric"],
+      ["Pressure Rating", "10000 PSI"],
+    ],
+    applications: ["Valve sealant injection", "Body cavity drains", "Pipeline valve maintenance", "Wellhead equipment"],
+  },
+  {
+    id: "quick-release-coupling",
+    name: "Quick Release Coupling",
+    brand: "WIN-FIT",
+    category: "Valves",
+    image: "/images/products/quick-release-coupling.jpg",
+    description: "Single check and double check quick release couplings for fast, tool-free line connection.",
+    overview:
+      "Quick release couplings in single check and double check configurations allow rapid connection and disconnection of fluid lines without tools or spillage.",
+    specs: [
+      ["Type", "Single Check / Double Check"],
+      ["M.O.C", "Stainless Steel / Carbon Steel / Brass"],
+      ["Size", '1/8" to 2"'],
+      ["End Connections", "NPT / BSP / Hose End"],
+      ["Pressure Rating", "150 PSI to 6000 PSI"],
+    ],
+    applications: ["Hydraulic equipment", "Test benches", "Pneumatic tooling", "Fluid transfer"],
   },
   {
     id: "tube-fittings",
@@ -171,6 +227,7 @@ export const PRODUCTS = [
     description: "Double ferrule compression tube fittings – connectors, unions, elbows, tees, crosses, plugs and caps.",
     overview:
       "WIN-LOK double ferrule tube fittings provide a leak-tight, torque-free seal on instrumentation tubing. The complete range covers male and female connectors, unions, bulkhead unions, crosses, elbows, tees, tube plugs and caps.",
+    hideVariantCount: true,
     variants: TUBE_FITTINGS,
     variantGroups: TUBE_FITTING_GROUPS,
     specs: [
@@ -188,11 +245,14 @@ export const PRODUCTS = [
     brand: "WIN-LOK",
     category: "Tube & Pipe Fittings",
     image: "/images/products/pipe-fittings.jpg",
-    description: "Threaded and socket weld pipe fittings – couplings, elbows, tees, crosses, unions, nipples and adaptors.",
+    description: "Threaded and socket weld pipe fittings – half, full and reducer couplings, elbows, equal and unequal tees, crosses and 3-piece unions.",
     overview:
-      "High pressure pipe fittings machined from certified bar stock: half and full couplings, elbows, tees, crosses, unions, pipe nipples and adaptors, in all common thread forms.",
+      "High pressure pipe fittings machined from certified bar stock: half, full and reducer couplings, elbows, equal and unequal tees, crosses and 3-piece unions, in all common thread forms.",
+    hideVariantCount: true,
+    variants: PIPE_FITTINGS,
+    variantGroups: PIPE_FITTING_GROUPS,
     specs: [
-      ["Type", "Half / Full Coupling, Elbow, Tee, Cross, Union, Pipe Nipples & Adaptor"],
+      ["Type", "Half / Full / Reducer Coupling, Elbow, Equal & Unequal Tee, Cross, 3-Piece Union"],
       ["M.O.C", SS_CS_AS_NI.join(" / ")],
       ["Size", '1/8" to 2"'],
       ["End Connections", "NPT / BSP / BSPT / UNF / Metric"],
@@ -206,59 +266,23 @@ export const PRODUCTS = [
     brand: "WIN-LOK",
     category: "Tube & Pipe Fittings",
     image: "/images/products/high-pressure-fittings.jpg",
-    description: "Coned-and-threaded elbows, tees and crosses for ultra high pressure tube connections.",
+    description: "Coned-and-threaded elbows, tees, crosses and adapters for ultra high pressure tube connections.",
     overview:
-      "Block-style elbows, tees and crosses with UNF coned-and-threaded connections for ultra high pressure service up to 60000 PSI, suitable for tube connections from 1/4\" to 3/4\".",
+      "Block-style elbows, tees and crosses and straight adapters with UNF or metric coned-and-threaded connections for ultra high pressure service up to 60000 PSI, suitable for tube connections from 1/4\" to 3/4\".",
     specs: [
-      ["Type", "Elbow / Tee / Cross"],
+      ["Type", "Elbow / Tee / Cross / Adapter"],
       ["M.O.C", "Stainless Steel / Carbon Steel / Brass"],
       ["Size", '1/4" to 3/4" (suitable for tube connection)'],
-      ["End Connections", "UNF"],
+      ["End Connections", "UNF / Metric"],
       ["Pressure Rating", "10000 PSI to 60000 PSI"],
     ],
     applications: ["Hydrostatic test systems", "Water-jet & intensifier lines", "Research & defence labs", "Chemical injection"],
   },
   {
-    id: "valve-fittings",
-    name: "Valve Fittings",
-    brand: "WIN-LOK",
-    category: "Tube & Pipe Fittings",
-    image: "/images/products/valve-fittings.jpg",
-    description: "Sealant injectors, check valves and drain plugs for valve maintenance and high pressure service.",
-    overview:
-      "Valve accessories for maintenance and protection: sealant injection fittings, inline check valves and drain plugs, machined in stainless, carbon, alloy and nickel alloy steels for 10000 PSI service.",
-    specs: [
-      ["Type", "Sealant Injector / Check Valve / Drain Plug"],
-      ["M.O.C", SS_CS_AS_NI.join(" / ")],
-      ["Size", '1/8" to 1"'],
-      ["End Connections", "NPT / BSP / BSPT / UNF / Metric"],
-      ["Pressure Rating", "10000 PSI"],
-    ],
-    applications: ["Valve sealant injection", "Body cavity drains", "Pipeline valve maintenance", "Wellhead equipment"],
-  },
-  {
-    id: "quick-release-coupling",
-    name: "Quick Release Coupling",
-    brand: "WIN-FIT",
-    category: "Tube & Pipe Fittings",
-    image: "/images/products/quick-release-coupling.jpg",
-    description: "Single check and double check quick release couplings for fast, tool-free line connection.",
-    overview:
-      "Quick release couplings in single check and double check configurations allow rapid connection and disconnection of fluid lines without tools or spillage.",
-    specs: [
-      ["Type", "Single Check / Double Check"],
-      ["M.O.C", "Stainless Steel / Carbon Steel / Brass"],
-      ["Size", '1/8" to 2"'],
-      ["End Connections", "NPT / BSP / Socket Weld"],
-      ["Pressure Rating", "150 PSI to 6000 PSI"],
-    ],
-    applications: ["Hydraulic equipment", "Test benches", "Pneumatic tooling", "Fluid transfer"],
-  },
-  {
     id: "condensate-seal-pot",
     name: "Condensate / Seal Pot",
     brand: "WIN-FIT",
-    category: "Engineering Components",
+    category: "Instrumentation & Engineering Products",
     image: "/images/products/condensate-seal-pot.jpg",
     description: "3-way and 4-way condensate pots and seal pots for steam and DP flow measurement installations.",
     overview:
@@ -276,7 +300,7 @@ export const PRODUCTS = [
     id: "air-header",
     name: "Air Header",
     brand: "WIN-FIT",
-    category: "Engineering Components",
+    category: "Instrumentation & Engineering Products",
     image: "/images/products/air-header.jpg",
     description: "Instrument air distribution headers from bar stock or seamless pipe with needle or ball valve outlets.",
     overview:
@@ -293,7 +317,7 @@ export const PRODUCTS = [
     id: "syphon",
     name: "Syphon",
     brand: "WIN-FIT",
-    category: "Engineering Components",
+    category: "Instrumentation & Engineering Products",
     image: "/images/products/syphon.jpg",
     description: "U-bend and Q-bend (pigtail) syphons to protect pressure gauges from steam and hot media.",
     overview:
@@ -311,7 +335,7 @@ export const PRODUCTS = [
     id: "thermowells",
     name: "Thermowells",
     brand: "WIN-FIT",
-    category: "Engineering Components",
+    category: "Instrumentation & Engineering Products",
     image: "/images/products/thermowells.jpg",
     description: "Threaded, flanged and weld-in thermowells protecting temperature sensors in process streams.",
     overview:
@@ -328,14 +352,14 @@ export const PRODUCTS = [
 
 export const WHY_US = [
   { title: "Wide Material Range", text: "Stainless, carbon, alloy and nickel alloy steels, brass and bronze – matched to your pressure, temperature and media." },
-  { title: "High Pressure Capability", text: "Needle valves to 15000 PSI, check valves to 20000 PSI and high pressure fittings up to 60000 PSI." },
+  { title: "High Pressure Capability", text: "Needle valves to 20000 PSI, check valves to 10000 PSI and high pressure fittings up to 60000 PSI." },
   { title: "Design & Development", text: "In-house design, development and production with an accent on quality and continuous R&D." },
   { title: "Built to Drawing", text: "Thermowells, headers, pots and special components manufactured to your specifications." },
 ];
 
 export const FAQS = [
   { q: "What products does Win Process Control Engineering manufacture?", a: "We manufacture instrumentation valves (manifold, ball, needle, globe, gate and non-return valves), tube and pipe fittings, high pressure fittings, valve fittings, quick release couplings, condensate / seal pots, air headers, syphons and thermowells." },
-  { q: "Which materials are available?", a: "Products are offered in stainless steel, carbon steel, alloy steel, nickel alloy, brass and bronze, with CF8M / CF8 castings for ball valves." },
+  { q: "Which materials are available?", a: "Products are offered in stainless steel, carbon steel, alloy steel, nickel alloy, brass and bronze." },
   { q: "Where is Win Process Control Engineering located?", a: "Our works are at No. 14/41, Kavarai Street, Athipet, Ambattur, Chennai – 600 058, and our registered office is at E-15, 2nd Floor, Agni Estate Foundations, Pambai Salai, ICF Colony, Athipet, Chennai." },
   { q: "Which industries do you serve?", a: "Our products are used across petrochemical, semiconductor, energy, food, biotechnology, pharmaceutical, defence, pulp & paper and mining industries." },
 ];

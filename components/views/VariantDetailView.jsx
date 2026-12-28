@@ -66,7 +66,7 @@ export default function VariantDetailView({ product, variant, siblings }) {
               <h2 className="font-heading mt-3 text-3xl font-bold tracking-tight text-foreground">Other {product.name.toLowerCase()} you may need</h2>
             </div>
             <Link data-testid="variant-view-all-link" href={`/products/${product.id}#range`} className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-              View all {product.variants.length} types <ArrowRight className="h-4 w-4" />
+              View all {product.name.toLowerCase()} <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>
           <div className="mt-8 grid md:mt-10 grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
