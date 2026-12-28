@@ -1,6 +1,8 @@
+import { asset } from "@/lib/asset";
+
 // WIN-FIT Pipe Fittings – edit text here to change the pipe fittings range on the site.
 
-const IMG = (id) => `/images/products/pipe-fittings/${id}.jpg`;
+const IMG = (id) => asset(`/images/products/pipe-fittings/${id}.jpg`);
 
 const SPECS = {
   moc: "Stainless Steel / Carbon Steel / Alloy Steel / Nickel Alloy",

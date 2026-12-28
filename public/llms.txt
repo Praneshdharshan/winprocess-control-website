@@ -27,10 +27,10 @@ Stainless steel, carbon steel, alloy steel, nickel alloy, brass, bronze.
 Petrochemical, semiconductor, energy, food, biotechnology, pharmaceutical, defence, pulp & paper, mining.
 
 ## Pages
-- https://www.winprocess.in/ : Home
-- https://www.winprocess.in/about : Company profile, founder, mission and vision
-- https://www.winprocess.in/products : Full product range with specifications and brochure download
-- https://www.winprocess.in/contact : Phone, WhatsApp, email, addresses and location maps
+- https://winprocess-control-website.vercel.app/ : Home
+- https://winprocess-control-website.vercel.app/about : Company profile, founder, mission and vision
+- https://winprocess-control-website.vercel.app/products : Full product range with specifications and brochure download
+- https://winprocess-control-website.vercel.app/contact : Phone, WhatsApp, email, addresses and location maps
 
 ## Contact
 - Works: No. 14/41, Kavarai Street, Athipet, Ambattur, Chennai – 600 058, India

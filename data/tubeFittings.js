@@ -1,7 +1,9 @@
+import { asset } from "@/lib/asset";
+
 // WIN-LOK Tube Fittings – complete range.
 // Edit text here to change what the family page, detail pages, mega-menu and enquiry form show.
 
-const IMG = (id) => `/images/products/tube-fittings/${id}.jpg`;
+const IMG = (id) => asset(`/images/products/tube-fittings/${id}.jpg`);
 
 const SHARED = {
   materials: "SS 316 / 316L · SS 304 / 304L · Carbon Steel · Alloy 400 (Monel) · Alloy 625 (Inconel) · Hastelloy C-276 · Brass",
