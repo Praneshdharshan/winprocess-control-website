@@ -1,4 +1,4 @@
-// WIN-LOK Pipe Fittings – edit text here to change the pipe fittings range on the site.
+// WIN-FIT Pipe Fittings – edit text here to change the pipe fittings range on the site.
 
 const IMG = (id) => `/images/products/pipe-fittings/${id}.jpg`;
 

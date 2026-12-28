@@ -34,8 +34,8 @@ export const COMPANY = {
 
 export const BRANDS = [
   { id: "win-val", name: "WIN-VAL", title: "Instrumentation Valves", text: "Manifold, ball, needle, globe, gate and non-return valves in bar stock and forged construction." },
-  { id: "win-lok", name: "WIN-LOK", title: "Tube & Pipe Fittings", text: "Double ferrule tube fittings, threaded pipe fittings and high pressure fittings." },
-  { id: "win-fit", name: "WIN-FIT", title: "Instrumentation & Engineering Products", text: "Condensate pots, air headers, syphons, thermowells, valve fittings and quick release couplings." },
+  { id: "win-lok", name: "WIN-LOK", title: "Tube & High Pressure Fittings", text: "Double ferrule tube fittings, and high pressure fittings up to 60000 PSI." },
+  { id: "win-fit", name: "WIN-FIT", title: "Pipe Fittings & Engineering Products", text: "Threaded and socket weld pipe fittings, condensate pots, air headers, syphons, thermowells, valve fittings and quick release couplings." },
 ];
 
 export const INDUSTRIES = ["Petrochemical", "Semiconductor", "Energy", "Food", "Biotechnology", "Pharmaceutical", "Defence", "Pulp & Paper", "Mining"];
@@ -50,7 +50,7 @@ export const IMAGES = {
   brochure: "/Win-Process-Control-Engineering-Brochure.pdf",
 };
 
-export const CATEGORIES = ["All", "Valves", "Tube & Pipe Fittings", "Instrumentation & Engineering Products"];
+export const CATEGORIES = ["All", "Valves", "Tube & High Pressure Fittings", "Instrumentation & Engineering Products"];
 
 const SS_CS_AS_NI = ["Stainless Steel", "Carbon Steel", "Alloy Steel", "Nickel Alloy"];
 
@@ -222,7 +222,7 @@ export const PRODUCTS = [
     id: "tube-fittings",
     name: "Tube Fittings",
     brand: "WIN-LOK",
-    category: "Tube & Pipe Fittings",
+    category: "Tube & High Pressure Fittings",
     image: "/images/products/tube-fittings.jpg",
     description: "Double ferrule compression tube fittings – connectors, unions, elbows, tees, crosses, plugs and caps.",
     overview:
@@ -242,8 +242,8 @@ export const PRODUCTS = [
   {
     id: "pipe-fittings",
     name: "Pipe Fittings",
-    brand: "WIN-LOK",
-    category: "Tube & Pipe Fittings",
+    brand: "WIN-FIT",
+    category: "Instrumentation & Engineering Products",
     image: "/images/products/pipe-fittings.jpg",
     description: "Threaded and socket weld pipe fittings – half, full and reducer couplings, elbows, equal and unequal tees, crosses and 3-piece unions.",
     overview:
@@ -264,7 +264,7 @@ export const PRODUCTS = [
     id: "high-pressure-fittings",
     name: "High Pressure Fittings",
     brand: "WIN-LOK",
-    category: "Tube & Pipe Fittings",
+    category: "Tube & High Pressure Fittings",
     image: "/images/products/high-pressure-fittings.jpg",
     description: "Coned-and-threaded elbows, tees, crosses and adapters for ultra high pressure tube connections.",
     overview:

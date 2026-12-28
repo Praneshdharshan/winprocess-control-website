@@ -16,7 +16,7 @@ export default function ProductsMegaMenu({ onNavigate }) {
           const items = PRODUCTS.filter((p) => p.category === cat);
           return (
             <div key={cat} className="col-span-2">
-              <p className="font-tech text-[11px] uppercase tracking-[0.25em] text-primary">{items[0].brand}</p>
+              <p className="font-tech text-[11px] uppercase tracking-[0.25em] text-primary">{[...new Set(items.map((p) => p.brand))].join(" · ")}</p>
               <h4 className="font-heading mt-1 text-sm font-bold text-foreground">{cat}</h4>
               <ul className="mt-3 space-y-1">
                 {items.map((p) => (
