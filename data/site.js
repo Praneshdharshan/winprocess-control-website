@@ -1,6 +1,7 @@
 import { TUBE_FITTINGS, TUBE_FITTING_GROUPS } from "./tubeFittings";
 import { COUPLINGS, COUPLING_GROUPS, ELBOWS_TEES_CROSS, ELBOW_TEE_CROSS_GROUPS } from "./pipeFittings";
 import { BRANCH_OUTLETS, BRANCH_OUTLET_GROUPS, PIPE_NIPPLES, PIPE_NIPPLE_GROUPS, PLUGS_CAPS_BUSHES, PLUG_CAP_BUSH_GROUPS } from "./pipeFittingsMore";
+import { BUTTWELD_FITTINGS, BUTTWELD_GROUPS, FLANGES, FLANGE_GROUPS } from "./flangesButtweld";
 import { HIGH_PRESSURE_FITTINGS, HIGH_PRESSURE_FITTING_GROUPS } from "./highPressureFittings";
 import { asset } from "@/lib/asset";
 
@@ -40,7 +41,7 @@ export const COMPANY = {
 export const BRANDS = [
   { id: "win-val", name: "WIN-VAL", title: "Instrumentation Valves", text: "Manifold, ball, needle, toggle, globe, gate, relief and non-return valves in bar stock and forged construction." },
   { id: "win-lok", name: "WIN-LOK", title: "Tube & High Pressure Fittings", text: "Double ferrule tube fittings, and high pressure fittings up to 60000 PSI." },
-  { id: "win-fit", name: "WIN-FIT", title: "Pipe Fittings & Engineering Products", text: "Threaded and socket weld pipe fittings, nipples, plugs, caps, bushes, branch outlets, condensate pots, air headers, syphons, thermowells, cover fasteners, acrylic screen wipers, valve fittings and quick release couplings." },
+  { id: "win-fit", name: "WIN-FIT", title: "Pipe Fittings & Engineering Products", text: "Threaded and socket weld pipe fittings, nipples, plugs, caps, bushes, branch outlets, flanges, buttweld fittings, condensate pots, air headers, syphons, thermowells, cover fasteners, acrylic screen wipers, valve fittings and quick release couplings." },
 ];
 
 export const INDUSTRIES = ["Petrochemical", "Semiconductor", "Energy", "Food", "Biotechnology", "Pharmaceutical", "Defence", "Pulp & Paper", "Mining"];
@@ -401,6 +402,50 @@ export const PRODUCTS = [
     applications: ["Process piping branches", "Pressure gauge take-offs", "Pipe headers", "Utility lines"],
   },
   {
+    id: "flanges",
+    name: "Flanges",
+    brand: "WIN-FIT",
+    category: "Pipe Fittings",
+    image: asset("/images/products/flanges.jpg"),
+    description: "Slip-on, weld neck, socket weld, threaded, lap joint, collar, blind, RTJ, spectacle and BS-10 table flanges.",
+    overview:
+      "WIN-FIT flanges join pipes, valves and equipment with a bolted joint that can be opened for maintenance. The range covers slip-on, weld neck, socket weld, threaded, lap joint, collar, blind (BLRF), RTJ, spectacle and BS-10 table flanges.",
+    hideVariantCount: true,
+    menuRange: false,
+    variants: FLANGES,
+    variantGroups: FLANGE_GROUPS,
+    specs: [
+      ["Type", "Slip-On, Weld Neck, Socket Weld, Threaded, Lap Joint, Collar, Blind (BLRF), RTJ, Spectacle, BS-10 Table"],
+      ["M.O.C", SS_CS_AS_NI.join(" / ")],
+      ["Size", '1/2" to 24"'],
+      ["End Connections", "Raised Face / Flat Face / RTJ"],
+      ["Pressure Rating", "Class 150 to 2500 · BS 10 Table D / E / F / H"],
+    ],
+    applications: ["Refinery & petrochemical piping", "Pump & valve connections", "Vessel nozzles", "Utility lines"],
+  },
+  {
+    id: "buttweld-fittings",
+    name: "Buttweld Fittings",
+    brand: "WIN-FIT",
+    category: "Pipe Fittings",
+    image: asset("/images/products/buttweld-fittings.jpg"),
+    description: "Elbows, long bends, U-bends, tees, concentric and eccentric reducers, caps and short and long stub ends.",
+    overview:
+      "WIN-FIT buttweld fittings are welded straight on to the pipe for a smooth, permanent, full strength line. The range covers elbows, long bends, U-bends, tees, concentric and eccentric reducers, caps and stub ends, all with bevelled ends.",
+    hideVariantCount: true,
+    menuRange: false,
+    variants: BUTTWELD_FITTINGS,
+    variantGroups: BUTTWELD_GROUPS,
+    specs: [
+      ["Type", "Elbow, Long Bend, U-Bend, Tee, Concentric & Eccentric Reducer, Cap, Short & Long Stub End"],
+      ["M.O.C", SS_CS_AS_NI.join(" / ")],
+      ["Size", '1/2" to 24"'],
+      ["End Connections", "Butt Weld"],
+      ["Pressure Rating", "SCH 10S to SCH XXS"],
+    ],
+    applications: ["Process piping", "Steam & hot water lines", "Pipe headers", "Heat exchangers"],
+  },
+  {
     id: "condensate-seal-pot",
     name: "Condensate / Seal Pot",
     brand: "WIN-FIT",
@@ -517,7 +562,7 @@ export const WHY_US = [
 ];
 
 export const FAQS = [
-  { q: "What products does Win Process Control Engineering manufacture?", a: "We manufacture instrumentation valves (manifold, ball, needle, globe, gate and non-return valves), tube and pipe fittings, pipe nipples, plugs, caps, bushes and branch outlets, high pressure fittings, valve fittings, quick release couplings, condensate / seal pots, air headers, syphons and thermowells." },
+  { q: "What products does Win Process Control Engineering manufacture?", a: "We manufacture instrumentation valves (manifold, ball, needle, globe, gate and non-return valves), tube and pipe fittings, pipe nipples, plugs, caps, bushes, branch outlets, flanges and buttweld fittings, high pressure fittings, valve fittings, quick release couplings, condensate / seal pots, air headers, syphons and thermowells." },
   { q: "Which materials are available?", a: "Products are offered in stainless steel, carbon steel, alloy steel, nickel alloy, brass and bronze." },
   { q: "Where is Win Process Control Engineering located?", a: "Our works are at No. 14/41, Kavarai Street, Athipet, Ambattur, Chennai – 600 058, and our registered office is at E-15, 2nd Floor, Agni Estate Foundations, Pambai Salai, ICF Colony, Athipet, Chennai." },
   { q: "Which industries do you serve?", a: "Our products are used across petrochemical, semiconductor, energy, food, biotechnology, pharmaceutical, defence, pulp & paper and mining industries." },

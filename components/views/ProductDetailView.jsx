@@ -18,7 +18,7 @@ function VariantRange({ product }) {
             {product.name} range
           </h2>
           <p className="mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">
-            Available in all standard {product.brand} sizes, materials and thread forms. Open any item for its full specification.
+            Available in all standard {product.brand} sizes and materials. Open any item for its full specification.
           </p>
         </Reveal>
         {product.variantGroups.map((g) => {

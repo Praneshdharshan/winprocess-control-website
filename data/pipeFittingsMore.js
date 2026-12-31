@@ -7,7 +7,7 @@ const THREADS = "NPT / BSP / BSPT";
 const CLASS = "Class 3000 / Class 6000";
 const SCHEDULE = "SCH 40 to SCH XXS";
 
-const build = (folder, features, items) =>
+export const build = (folder, features, items) =>
   items.map((v) => ({
     id: v.id,
     name: v.name,
