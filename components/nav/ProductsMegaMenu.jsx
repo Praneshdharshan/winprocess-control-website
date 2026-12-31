@@ -7,7 +7,7 @@ import { CATEGORIES, PRODUCTS } from "@/data/site";
 // Desktop drop-down under the "Products" nav item: one column per category + the full range of any product family.
 export default function ProductsMegaMenu({ onNavigate }) {
   const categories = CATEGORIES.filter((c) => c !== "All");
-  const families = PRODUCTS.filter((p) => p.variants);
+  const families = PRODUCTS.filter((p) => p.variants && p.menuRange !== false); // menuRange: false = only in its category column
   // Families marked menuGroups list their groups only, below the category columns, so the menu fits a laptop screen.
   const listed = families.filter((f) => !f.menuGroups);
   const grouped = families.filter((f) => f.menuGroups);
@@ -34,7 +34,7 @@ export default function ProductsMegaMenu({ onNavigate }) {
               data-testid={`mega-variant-${l.id}`}
               className="block truncate py-[3px] text-[13px] text-foreground/75 transition-colors hover:text-primary"
             >
-              {l.name}
+              {l.menuName || l.name}
             </Link>
           </li>
         ))}
@@ -45,13 +45,13 @@ export default function ProductsMegaMenu({ onNavigate }) {
   return (
     <div data-testid="products-mega-menu" className="absolute inset-x-0 top-full hidden border-b border-border bg-background shadow-2xl shadow-black/10 lg:block">
       <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-6 py-8">
-        <div className="col-span-6 space-y-6">
-          <div className="grid grid-cols-3 gap-8">
+        <div className="col-span-7 space-y-6">
+          <div className="grid grid-cols-4 gap-6">
         {categories.map((cat) => {
           const items = PRODUCTS.filter((p) => p.category === cat);
           return (
             <div key={cat} className="min-w-0">
-              <p className="font-tech text-[11px] uppercase tracking-[0.25em] text-primary">{[...new Set(items.map((p) => p.brand))].join(" · ")}</p>
+              <p className="font-tech whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-primary">{[...new Set(items.map((p) => p.brand))].join(" · ")}</p>
               <h4 className="font-heading mt-1 text-sm font-bold text-foreground">{cat}</h4>
               <ul className="mt-3 space-y-1">
                 {items.map((p) => (
@@ -75,7 +75,7 @@ export default function ProductsMegaMenu({ onNavigate }) {
           {grouped.map((f) => card(f, f.variantGroups.map((g) => ({ ...g, href: `/products/${f.id}#${g.id}` }))))}
         </div>
 
-        <div className="col-span-6 space-y-4">
+        <div className="col-span-5 space-y-4">
           {listed.map((f) => card(f, f.variants.map((v) => ({ ...v, href: `/products/${f.id}/${v.id}` }))))}
         </div>
       </div>
