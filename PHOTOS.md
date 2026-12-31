@@ -15,7 +15,7 @@ folder** and redeploy. No code changes needed.
 Main products (`public/images/products/`): manifold-valves, ball-valves, needle-valves,
 globe-valve, gate-valve, non-return-valve, tube-fittings, pipe-fittings, relief-valves,
 toggle-valves, high-pressure-fittings, valve-fittings, quick-release-coupling, condensate-seal-pot,
-air-header, syphon, thermowells.
+air-header, syphon, thermowells, cover-fasteners, acrylic-screen-wiper.
 
 Tube fittings range (`public/images/products/tube-fittings/`): one file per fitting,
 named after the fitting (e.g. `male-connector.jpg`, `union-elbow.jpg`).

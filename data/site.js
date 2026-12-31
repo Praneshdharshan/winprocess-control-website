@@ -39,7 +39,7 @@ export const COMPANY = {
 export const BRANDS = [
   { id: "win-val", name: "WIN-VAL", title: "Instrumentation Valves", text: "Manifold, ball, needle, toggle, globe, gate, relief and non-return valves in bar stock and forged construction." },
   { id: "win-lok", name: "WIN-LOK", title: "Tube & High Pressure Fittings", text: "Double ferrule tube fittings, and high pressure fittings up to 60000 PSI." },
-  { id: "win-fit", name: "WIN-FIT", title: "Pipe Fittings & Engineering Products", text: "Threaded and socket weld pipe fittings, condensate pots, air headers, syphons, thermowells, valve fittings and quick release couplings." },
+  { id: "win-fit", name: "WIN-FIT", title: "Pipe Fittings & Engineering Products", text: "Threaded and socket weld pipe fittings, condensate pots, air headers, syphons, thermowells, cover fasteners, acrylic screen wipers, valve fittings and quick release couplings." },
 ];
 
 export const INDUSTRIES = ["Petrochemical", "Semiconductor", "Energy", "Food", "Biotechnology", "Pharmaceutical", "Defence", "Pulp & Paper", "Mining"];
@@ -380,6 +380,43 @@ export const PRODUCTS = [
       ["End Connections", "Threaded / Flanged / Socket Welded"],
     ],
     applications: ["Reactors & vessels", "Pipelines", "Boilers & furnaces", "Heat exchangers"],
+  },
+  {
+    id: "cover-fasteners",
+    name: "Cover Fasteners",
+    brand: "WIN-FIT",
+    category: "Instrumentation & Engineering Products",
+    image: asset("/images/products/cover-fasteners.jpg"),
+    description: "Quick release cam lever fasteners that hold covers down firmly and open by hand, without tools.",
+    overview:
+      "Cover fasteners clamp down removable covers and panels. The base bar is fixed with two screws, and the clamp plate presses on the covers on both sides when the cam lever is pushed over. Lifting the lever releases the covers for inspection or cleaning, with no spanner needed.",
+    specs: [
+      ["Type", "Cam Lever, Quick Release"],
+      ["Clamping", "Two-side clamp plate"],
+      ["M.O.C", "Moulded engineering plastic, metal pivot pin"],
+      ["Mounting", "Base bar with 2 fixing holes"],
+      ["Size", "As per sample or drawing"],
+    ],
+    applications: ["Equipment & machine covers", "Inspection covers", "Tank & trough covers", "Removable panels"],
+  },
+  {
+    id: "acrylic-screen-wiper",
+    name: "Acrylic Screen Wiper",
+    brand: "WIN-FIT",
+    category: "Instrumentation & Engineering Products",
+    image: asset("/images/products/acrylic-screen-wiper.jpg"),
+    description: "Clear acrylic viewing screen with a hand-operated wiper to clean the inside face without opening the vessel.",
+    overview:
+      "The acrylic screen wiper is a bolted viewing window with a built-in wiper. Turning the handle outside moves the blade across the inside face, clearing condensation, splashes and product build-up, so the process can be seen without removing the cover.",
+    specs: [
+      ["Type", "Hand Operated, Centre Mounted Wiper"],
+      ["Mounting", "Bolted, holes to suit your flange"],
+      ["Screen", "Clear acrylic disc"],
+      ["Handle & Shaft", "Stainless Steel"],
+      ["Wiper Blade", "Silicone rubber / PTFE"],
+      ["Size", "Disc diameter, thickness & bolt holes as per drawing"],
+    ],
+    applications: ["Tank & vessel viewing windows", "Mixers & agitators", "Filters & separators", "Water treatment plants"],
   },
 ];
 
