@@ -5,7 +5,7 @@ import { build } from "./pipeFittingsMore";
 const SIZE = '1/2" to 24"';
 const B165 = "ASME B16.5";
 const B169 = "ASME B16.9";
-const CLASSES = "Class 150 to Class 2500";
+const CLASSES = "Class 150 to Class 1500 · Class 2500 up to 12\"";
 const SCHEDULE = "SCH 10S to SCH XXS";
 const FACES = "Raised Face / Flat Face / RTJ";
 
@@ -26,7 +26,7 @@ export const FLANGES = build(
       fn: "Slides over the pipe and is fillet welded inside and outside",
       size: SIZE,
       ends: FACES,
-      pressure: "Class 150 to Class 1500",
+      pressure: "Class 150 to Class 900 · Class 1500 up to 2-1/2\"",
       standard: B165,
       description: "Slides over the pipe and is welded on both sides, for easy fitting.",
       overview: "The Slip-On Flange has a bore slightly larger than the pipe. It slides over the pipe end and is fillet welded inside and outside, which makes it easy to line up on site.",
@@ -52,7 +52,7 @@ export const FLANGES = build(
       fn: "Pipe fits into a socket and is fillet welded",
       size: '1/2" to 3"',
       ends: `Socket Weld · ${FACES}`,
-      pressure: "Class 150 to Class 1500",
+      pressure: "Class 150 to Class 900 · Class 1500 up to 2-1/2\"",
       standard: B165,
       description: "Pipe fits into the socket and is welded once from outside, for small-bore lines.",
       overview: "The Socket Weld Flange has a stepped bore. The pipe sits in the socket and is fillet welded from outside, leaving a smooth bore for the flow.",
@@ -65,7 +65,7 @@ export const FLANGES = build(
       fn: "Screws on to a male threaded pipe without welding",
       size: '1/2" to 4"',
       ends: `Female NPT / BSP / BSPT · ${FACES}`,
-      pressure: "Class 150 to Class 1500",
+      pressure: "Class 150 to Class 900 · Class 1500 up to 2-1/2\"",
       standard: B165,
       description: "Female threaded bore that screws on to the pipe, so no welding is needed.",
       overview: "The Threaded Flange screws on to a male threaded pipe. It is used where welding is not allowed or the joint has to be taken apart.",
