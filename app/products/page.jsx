@@ -5,7 +5,7 @@ import { COMPANY, PRODUCTS, SITE_URL } from "@/data/site";
 export const metadata = {
   title: "Products – Instrumentation Valves, Tube & Pipe Fittings",
   description:
-    "Manifold, ball, needle, globe, gate & non-return valves, tube & pipe fittings, high pressure fittings, air headers, syphons, thermowells and condensate pots by Win Process Control Engineering.",
+    "Manifold, ball, needle, toggle, globe, gate & non-return valves, tube & pipe fittings, high pressure fittings, air headers, syphons, thermowells and condensate pots by Win Process Control Engineering.",
   alternates: { canonical: "/products" },
 };
 

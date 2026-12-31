@@ -58,7 +58,7 @@ export default function DetailHero({ back, brand, label, title, overview, enquir
         </div>
         <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="lg:col-span-5">
           <div className="product-tile overflow-hidden rounded-3xl shadow-2xl">
-            <img src={image} alt={`${title} – ${COMPANY.name}`} className="aspect-[4/3] w-full object-cover lg:aspect-square" />
+            <img src={image} alt={`${title} – ${COMPANY.name}`} className="aspect-square w-full object-cover" />
           </div>
         </motion.div>
       </div>

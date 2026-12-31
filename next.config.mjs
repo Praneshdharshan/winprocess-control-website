@@ -29,6 +29,15 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   env: { NEXT_PUBLIC_ASSET_VERSION: assetVersion() },
+  // Pipe Fittings is now a category; its old product pages moved to Couplings and Elbows, Tees & Cross.
+  async redirects() {
+    const moved = (source, destination) => ({ source: `/products/pipe-fittings${source}`, destination: `/products/${destination}`, permanent: true });
+    return [
+      moved("", "couplings"),
+      moved("/:id(half-coupling|full-coupling|reducer-coupling|union-3-pc)", "couplings/:id"),
+      moved("/:id", "elbows-tees-cross/:id"),
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -1,5 +1,8 @@
 import { TUBE_FITTINGS, TUBE_FITTING_GROUPS } from "./tubeFittings";
-import { PIPE_FITTINGS, PIPE_FITTING_GROUPS } from "./pipeFittings";
+import { COUPLINGS, COUPLING_GROUPS, ELBOWS_TEES_CROSS, ELBOW_TEE_CROSS_GROUPS } from "./pipeFittings";
+import { BRANCH_OUTLETS, BRANCH_OUTLET_GROUPS, PIPE_NIPPLES, PIPE_NIPPLE_GROUPS, PLUGS_CAPS_BUSHES, PLUG_CAP_BUSH_GROUPS } from "./pipeFittingsMore";
+import { BUTTWELD_FITTINGS, BUTTWELD_GROUPS, FLANGES, FLANGE_GROUPS } from "./flangesButtweld";
+import { HIGH_PRESSURE_FITTINGS, HIGH_PRESSURE_FITTING_GROUPS } from "./highPressureFittings";
 import { asset } from "@/lib/asset";
 
 // The address used in search results, link previews and the sitemap.
@@ -36,9 +39,9 @@ export const COMPANY = {
 };
 
 export const BRANDS = [
-  { id: "win-val", name: "WIN-VAL", title: "Instrumentation Valves", text: "Manifold, ball, needle, globe, gate and non-return valves in bar stock and forged construction." },
+  { id: "win-val", name: "WIN-VAL", title: "Instrumentation Valves", text: "Manifold, ball, needle, toggle, globe, gate, relief and non-return valves in bar stock and forged construction." },
   { id: "win-lok", name: "WIN-LOK", title: "Tube & High Pressure Fittings", text: "Double ferrule tube fittings, and high pressure fittings up to 60000 PSI." },
-  { id: "win-fit", name: "WIN-FIT", title: "Pipe Fittings & Engineering Products", text: "Threaded and socket weld pipe fittings, condensate pots, air headers, syphons, thermowells, valve fittings and quick release couplings." },
+  { id: "win-fit", name: "WIN-FIT", title: "Pipe Fittings & Engineering Products", text: "Threaded and socket weld pipe fittings, nipples, plugs, caps, bushes, branch outlets, flanges, buttweld fittings, condensate pots, air headers, syphons, thermowells, cover fasteners, acrylic screen wipers, valve fittings and quick release couplings." },
 ];
 
 export const INDUSTRIES = ["Petrochemical", "Semiconductor", "Energy", "Food", "Biotechnology", "Pharmaceutical", "Defence", "Pulp & Paper", "Mining"];
@@ -53,7 +56,7 @@ export const IMAGES = {
   brochure: asset("/Win-Process-Control-Engineering-Brochure.pdf"),
 };
 
-export const CATEGORIES = ["All", "Valves", "Tube & High Pressure Fittings", "Instrumentation & Engineering Products"];
+export const CATEGORIES = ["All", "Valves", "Tube & High Pressure Fittings", "Pipe Fittings", "Instrumentation & Engineering Products"];
 
 const SS_CS_AS_NI = ["Stainless Steel", "Carbon Steel", "Alloy Steel", "Nickel Alloy"];
 
@@ -189,6 +192,28 @@ export const PRODUCTS = [
     applications: ["Pump & compressor protection", "Hydraulic test rigs", "Gas cylinder panels", "Pressure vessels"],
   },
   {
+    id: "toggle-valves",
+    name: "Toggle Valves",
+    brand: "WIN-VAL",
+    category: "Valves",
+    image: asset("/images/products/toggle-valves.jpg"),
+    description: "Compact lever-operated toggle valves for quick on/off control of low pressure instrument and gas lines.",
+    overview:
+      "Toggle valves open and close with a single flick of the lever, so the operator can see at a glance whether the line is on or off. The compact body can be mounted on a panel and is available in straight and angle patterns, with tube or threaded ends.",
+    specs: [
+      ["Type", "Quick On/Off Lever, Panel Mountable"],
+      ["Pattern", "Straight / Angle"],
+      ["M.O.C", "SS 316 / Brass"],
+      ["Size", '1/8" & 1/4"'],
+      ["End Connections", "Tube OD / NPT (Male & Female)"],
+      ["Pressure Rating", "300 PSI at 20°C"],
+      ["Temperature Range", "-28°C to 93°C"],
+      ["Orifice", "2.3 mm to 3.3 mm"],
+      ["Seat & Seals", "PTFE seat · Viton O-ring (standard) / Buna-N / EPDM"],
+    ],
+    applications: ["Instrument air lines", "Gas sampling panels", "Laboratory & analyser systems", "Test benches"],
+  },
+  {
     id: "valve-fittings",
     name: "Valve Fittings",
     brand: "WIN-FIT",
@@ -246,19 +271,63 @@ export const PRODUCTS = [
     applications: ["Instrument impulse lines", "Analyzer sampling systems", "Hydraulic & pneumatic tubing", "Gas distribution panels"],
   },
   {
-    id: "pipe-fittings",
-    name: "Pipe Fittings",
-    brand: "WIN-FIT",
-    category: "Instrumentation & Engineering Products",
-    image: asset("/images/products/pipe-fittings.jpg"),
-    description: "Threaded and socket weld pipe fittings – half, full and reducer couplings, elbows, equal and unequal tees, crosses and 3-piece unions.",
+    id: "high-pressure-fittings",
+    name: "High Pressure Fittings",
+    brand: "WIN-LOK",
+    category: "Tube & High Pressure Fittings",
+    image: asset("/images/products/high-pressure-fittings.jpg"),
+    description: "Coned and threaded high pressure fittings, tubing, adapters and couplings for tube connections up to 60000 PSI.",
     overview:
-      "High pressure pipe fittings machined from certified bar stock: half, full and reducer couplings, elbows, equal and unequal tees, crosses and 3-piece unions, in all common thread forms.",
+      "The complete coned and threaded range for ultra high pressure service up to 60000 PSI: glands, collars, plugs, caps, unions, elbows, tees, crosses, tubing and nipples, plus adapters and couplings to medium pressure, NPT, JIC, Type M and tube fitting ends.",
     hideVariantCount: true,
-    variants: PIPE_FITTINGS,
-    variantGroups: PIPE_FITTING_GROUPS,
+    menuGroups: true,
+    variants: HIGH_PRESSURE_FITTINGS,
+    variantGroups: HIGH_PRESSURE_FITTING_GROUPS,
     specs: [
-      ["Type", "Half / Full / Reducer Coupling, Elbow, Equal & Unequal Tee, Cross, 3-Piece Union"],
+      ["Type", "Glands, Collars, Plugs, Caps, Unions, Elbow, Tee, Cross, Tubing, Nipples, Adapters & Couplings"],
+      ["M.O.C", "Stainless Steel / Carbon Steel / Brass"],
+      ["Size", '1/4" to 3/4" (suitable for tube connection)'],
+      ["End Connections", "Coned & Threaded (UNF / Metric) · NPT / JIC / Type M adapters"],
+      ["Pressure Rating", "10000 PSI to 60000 PSI"],
+    ],
+    applications: ["Hydrostatic test systems", "Water-jet & intensifier lines", "Research & defence labs", "Chemical injection"],
+  },
+  {
+    id: "couplings",
+    name: "Couplings",
+    brand: "WIN-FIT",
+    category: "Pipe Fittings",
+    image: asset("/images/products/couplings.jpg"),
+    description: "Half, full, reducer, hex and 3 pc couplings with threaded or socket weld ends.",
+    overview:
+      "The complete WIN-FIT coupling range, machined from certified bar stock: half, full, reducer and hex couplings, and 3 pc couplings (unions) that open for maintenance. Supplied with threaded or socket weld ends.",
+    hideVariantCount: true,
+    variants: COUPLINGS,
+    variantGroups: COUPLING_GROUPS,
+    specs: [
+      ["Type", "Half, Full, Reducer, Hex & 3 Pc Coupling (Union)"],
+      ["M.O.C", SS_CS_AS_NI.join(" / ")],
+      ["Size", '1/8" to 2"'],
+      ["End Connections", "NPT / BSP / BSPT / UNF / Metric / Socket Weld"],
+      ["Pressure Rating", "Up to 10000 PSI"],
+    ],
+    applications: ["Process piping", "Instrument hook-ups", "Utility headers", "OEM equipment"],
+  },
+  {
+    id: "elbows-tees-cross",
+    name: "Elbows, Tees & Cross",
+    brand: "WIN-FIT",
+    category: "Pipe Fittings",
+    image: asset("/images/products/elbows-tees-cross.jpg"),
+    description: "90° and 45° elbows, street elbows, equal and unequal tees and crosses for turning and branching threaded lines.",
+    overview:
+      "WIN-FIT forged elbows, tees and crosses turn, branch and join threaded pipe lines. The range covers 90° and 45° elbows, street elbows, equal and unequal tees and crosses, in all common thread forms.",
+    hideVariantCount: true,
+    menuRange: false,
+    variants: ELBOWS_TEES_CROSS,
+    variantGroups: ELBOW_TEE_CROSS_GROUPS,
+    specs: [
+      ["Type", "90° & 45° Elbow, Street Elbow, Equal & Unequal Tee, Cross"],
       ["M.O.C", SS_CS_AS_NI.join(" / ")],
       ["Size", '1/8" to 2"'],
       ["End Connections", "NPT / BSP / BSPT / UNF / Metric"],
@@ -267,22 +336,114 @@ export const PRODUCTS = [
     applications: ["Process piping", "Instrument hook-ups", "Utility headers", "OEM equipment"],
   },
   {
-    id: "high-pressure-fittings",
-    name: "High Pressure Fittings",
-    brand: "WIN-LOK",
-    category: "Tube & High Pressure Fittings",
-    image: asset("/images/products/high-pressure-fittings.jpg"),
-    description: "Coned-and-threaded elbows, tees, crosses and adapters for ultra high pressure tube connections.",
+    id: "pipe-nipples",
+    name: "Pipe Nipples",
+    brand: "WIN-FIT",
+    category: "Pipe Fittings",
+    image: asset("/images/products/pipe-nipples.jpg"),
+    description: "Hex nipples, reducing hex nipples, barrel nipples and swage nipples for joining and reducing threaded lines.",
     overview:
-      "Block-style elbows, tees and crosses and straight adapters with UNF or metric coned-and-threaded connections for ultra high pressure service up to 60000 PSI, suitable for tube connections from 1/4\" to 3/4\".",
+      "WIN-FIT pipe nipples join female threaded valves, fittings and ports, or step a line down to a smaller size. The range covers hex, reducing hex, barrel and swage nipples, with threaded, plain or bevelled ends.",
+    hideVariantCount: true,
+    menuRange: false,
+    variants: PIPE_NIPPLES,
+    variantGroups: PIPE_NIPPLE_GROUPS,
     specs: [
-      ["Type", "Elbow / Tee / Cross / Adapter"],
-      ["M.O.C", "Stainless Steel / Carbon Steel / Brass"],
-      ["Size", '1/4" to 3/4" (suitable for tube connection)'],
-      ["End Connections", "UNF / Metric"],
-      ["Pressure Rating", "10000 PSI to 60000 PSI"],
+      ["Type", "Hex, Reducing Hex, Barrel & Swage Nipple"],
+      ["M.O.C", SS_CS_AS_NI.join(" / ")],
+      ["Size", '1/8" to 2"'],
+      ["End Connections", "NPT / BSP / BSPT / Plain / Bevelled"],
+      ["Pressure Rating", "Class 3000 / 6000 · SCH 40 to SCH XXS"],
     ],
-    applications: ["Hydrostatic test systems", "Water-jet & intensifier lines", "Research & defence labs", "Chemical injection"],
+    applications: ["Instrument hook-ups", "Process piping", "Vent & drain points", "Skid piping"],
+  },
+  {
+    id: "plugs-caps-bushes",
+    name: "Plugs, Caps & Bushes",
+    brand: "WIN-FIT",
+    category: "Pipe Fittings",
+    image: asset("/images/products/plugs-caps-bushes.jpg"),
+    description: "Hex head plugs, pipe caps and hex reducing bushes for closing or reducing threaded ends.",
+    overview:
+      "WIN-FIT plugs and caps close unused ports and pipe ends, and reducing bushes bring a larger port down to a smaller thread. All are made to go with Class 3000 and Class 6000 pipe fittings.",
+    hideVariantCount: true,
+    menuRange: false,
+    variants: PLUGS_CAPS_BUSHES,
+    variantGroups: PLUG_CAP_BUSH_GROUPS,
+    specs: [
+      ["Type", "Hex Head Plug, Pipe Cap, Hex Reducing Bush"],
+      ["M.O.C", SS_CS_AS_NI.join(" / ")],
+      ["Size", '1/8" to 2"'],
+      ["End Connections", "NPT / BSP / BSPT / Socket Weld"],
+      ["Pressure Rating", "Class 3000 / 6000"],
+    ],
+    applications: ["Unused instrument ports", "Vent & drain points", "Hydrostatic testing", "Gauge connections"],
+  },
+  {
+    id: "branch-outlets",
+    name: "Branch Outlets",
+    brand: "WIN-FIT",
+    category: "Pipe Fittings",
+    image: asset("/images/products/branch-outlets.jpg"),
+    description: "Butt weld, threaded and socket weld outlets for taking a branch off a pipe.",
+    overview:
+      "WIN-FIT branch outlets are welded on to a run pipe to give a strong branch connection without cutting in a tee. They are supplied with butt weld, threaded or socket weld ends.",
+    hideVariantCount: true,
+    menuRange: false,
+    variants: BRANCH_OUTLETS,
+    variantGroups: BRANCH_OUTLET_GROUPS,
+    specs: [
+      ["Type", "Butt Weld, Threaded & Socket Weld Outlet"],
+      ["M.O.C", SS_CS_AS_NI.join(" / ")],
+      ["Size", '1/8" to 2"'],
+      ["End Connections", "BW / SW / NPT / BSP / BSPT"],
+      ["Pressure Rating", "Class 3000 / 6000 · SCH 40 to SCH XXS"],
+    ],
+    applications: ["Process piping branches", "Pressure gauge take-offs", "Pipe headers", "Utility lines"],
+  },
+  {
+    id: "flanges",
+    name: "Flanges",
+    brand: "WIN-FIT",
+    category: "Pipe Fittings",
+    image: asset("/images/products/flanges.jpg"),
+    description: "Slip-on, weld neck, socket weld, threaded, lap joint, collar, blind, RTJ, spectacle and BS-10 table flanges.",
+    overview:
+      "WIN-FIT flanges join pipes, valves and equipment with a bolted joint that can be opened for maintenance. The range covers slip-on, weld neck, socket weld, threaded, lap joint, collar, blind (BLRF), RTJ, spectacle and BS-10 table flanges.",
+    hideVariantCount: true,
+    menuRange: false,
+    variants: FLANGES,
+    variantGroups: FLANGE_GROUPS,
+    specs: [
+      ["Type", "Slip-On, Weld Neck, Socket Weld, Threaded, Lap Joint, Collar, Blind (BLRF), RTJ, Spectacle, BS-10 Table"],
+      ["M.O.C", SS_CS_AS_NI.join(" / ")],
+      ["Size", '1/2" to 24"'],
+      ["End Connections", "Raised Face / Flat Face / RTJ"],
+      ["Pressure Rating", "Class 150 to 2500 · BS 10 Table D / E / F / H"],
+    ],
+    applications: ["Refinery & petrochemical piping", "Pump & valve connections", "Vessel nozzles", "Utility lines"],
+  },
+  {
+    id: "buttweld-fittings",
+    name: "Buttweld Fittings",
+    brand: "WIN-FIT",
+    category: "Pipe Fittings",
+    image: asset("/images/products/buttweld-fittings.jpg"),
+    description: "Elbows, long bends, U-bends, tees, concentric and eccentric reducers, caps and short and long stub ends.",
+    overview:
+      "WIN-FIT buttweld fittings are welded straight on to the pipe for a smooth, permanent, full strength line. The range covers elbows, long bends, U-bends, tees, concentric and eccentric reducers, caps and stub ends, all with bevelled ends.",
+    hideVariantCount: true,
+    menuRange: false,
+    variants: BUTTWELD_FITTINGS,
+    variantGroups: BUTTWELD_GROUPS,
+    specs: [
+      ["Type", "Elbow, Long Bend, U-Bend, Tee, Concentric & Eccentric Reducer, Cap, Short & Long Stub End"],
+      ["M.O.C", SS_CS_AS_NI.join(" / ")],
+      ["Size", '1/2" to 24"'],
+      ["End Connections", "Butt Weld"],
+      ["Pressure Rating", "SCH 10S to SCH XXS"],
+    ],
+    applications: ["Process piping", "Steam & hot water lines", "Pipe headers", "Heat exchangers"],
   },
   {
     id: "condensate-seal-pot",
@@ -354,6 +515,43 @@ export const PRODUCTS = [
     ],
     applications: ["Reactors & vessels", "Pipelines", "Boilers & furnaces", "Heat exchangers"],
   },
+  {
+    id: "cover-fasteners",
+    name: "Cover Fasteners",
+    brand: "WIN-FIT",
+    category: "Instrumentation & Engineering Products",
+    image: asset("/images/products/cover-fasteners.jpg"),
+    description: "Quick release cam lever fasteners that hold covers down firmly and open by hand, without tools.",
+    overview:
+      "Cover fasteners clamp down removable covers and panels. The base bar is fixed with two screws, and the clamp plate presses on the covers on both sides when the cam lever is pushed over. Lifting the lever releases the covers for inspection or cleaning, with no spanner needed.",
+    specs: [
+      ["Type", "Cam Lever, Quick Release"],
+      ["Clamping", "Two-side clamp plate"],
+      ["M.O.C", "Moulded engineering plastic, metal pivot pin"],
+      ["Mounting", "Base bar with 2 fixing holes"],
+      ["Size", "As per sample or drawing"],
+    ],
+    applications: ["Equipment & machine covers", "Inspection covers", "Tank & trough covers", "Removable panels"],
+  },
+  {
+    id: "acrylic-screen-wiper",
+    name: "Acrylic Screen Wiper",
+    brand: "WIN-FIT",
+    category: "Instrumentation & Engineering Products",
+    image: asset("/images/products/acrylic-screen-wiper.jpg"),
+    description: "Clear acrylic viewing screen with a hand-operated wiper to clean the inside face without opening the vessel.",
+    overview:
+      "The acrylic screen wiper is a bolted viewing window with a built-in wiper. Turning the handle outside moves the blade across the inside face, clearing condensation, splashes and product build-up, so the process can be seen without removing the cover.",
+    specs: [
+      ["Type", "Hand Operated, Centre Mounted Wiper"],
+      ["Mounting", "Bolted, holes to suit your flange"],
+      ["Screen", "Clear acrylic disc"],
+      ["Handle & Shaft", "Stainless Steel"],
+      ["Wiper Blade", "Silicone rubber / PTFE"],
+      ["Size", "Disc diameter, thickness & bolt holes as per drawing"],
+    ],
+    applications: ["Tank & vessel viewing windows", "Mixers & agitators", "Filters & separators", "Water treatment plants"],
+  },
 ];
 
 export const WHY_US = [
@@ -364,7 +562,7 @@ export const WHY_US = [
 ];
 
 export const FAQS = [
-  { q: "What products does Win Process Control Engineering manufacture?", a: "We manufacture instrumentation valves (manifold, ball, needle, globe, gate and non-return valves), tube and pipe fittings, high pressure fittings, valve fittings, quick release couplings, condensate / seal pots, air headers, syphons and thermowells." },
+  { q: "What products does Win Process Control Engineering manufacture?", a: "We manufacture instrumentation valves (manifold, ball, needle, globe, gate and non-return valves), tube and pipe fittings, pipe nipples, plugs, caps, bushes, branch outlets, flanges and buttweld fittings, high pressure fittings, valve fittings, quick release couplings, condensate / seal pots, air headers, syphons and thermowells." },
   { q: "Which materials are available?", a: "Products are offered in stainless steel, carbon steel, alloy steel, nickel alloy, brass and bronze." },
   { q: "Where is Win Process Control Engineering located?", a: "Our works are at No. 14/41, Kavarai Street, Athipet, Ambattur, Chennai – 600 058, and our registered office is at E-15, 2nd Floor, Agni Estate Foundations, Pambai Salai, ICF Colony, Athipet, Chennai." },
   { q: "Which industries do you serve?", a: "Our products are used across petrochemical, semiconductor, energy, food, biotechnology, pharmaceutical, defence, pulp & paper and mining industries." },
