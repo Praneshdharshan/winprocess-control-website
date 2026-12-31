@@ -36,7 +36,7 @@ export const COMPANY = {
 };
 
 export const BRANDS = [
-  { id: "win-val", name: "WIN-VAL", title: "Instrumentation Valves", text: "Manifold, ball, needle, globe, gate and non-return valves in bar stock and forged construction." },
+  { id: "win-val", name: "WIN-VAL", title: "Instrumentation Valves", text: "Manifold, ball, needle, toggle, globe, gate, relief and non-return valves in bar stock and forged construction." },
   { id: "win-lok", name: "WIN-LOK", title: "Tube & High Pressure Fittings", text: "Double ferrule tube fittings, and high pressure fittings up to 60000 PSI." },
   { id: "win-fit", name: "WIN-FIT", title: "Pipe Fittings & Engineering Products", text: "Threaded and socket weld pipe fittings, condensate pots, air headers, syphons, thermowells, valve fittings and quick release couplings." },
 ];
@@ -187,6 +187,28 @@ export const PRODUCTS = [
       ["Seals", "Viton (standard) / Buna-N / EPDM"],
     ],
     applications: ["Pump & compressor protection", "Hydraulic test rigs", "Gas cylinder panels", "Pressure vessels"],
+  },
+  {
+    id: "toggle-valves",
+    name: "Toggle Valves",
+    brand: "WIN-VAL",
+    category: "Valves",
+    image: asset("/images/products/toggle-valves.jpg"),
+    description: "Compact lever-operated toggle valves for quick on/off control of low pressure instrument and gas lines.",
+    overview:
+      "Toggle valves open and close with a single flick of the lever, so the operator can see at a glance whether the line is on or off. The compact body can be mounted on a panel and is available in straight and angle patterns, with tube or threaded ends.",
+    specs: [
+      ["Type", "Quick On/Off Lever, Panel Mountable"],
+      ["Pattern", "Straight / Angle"],
+      ["M.O.C", "SS 316 / Brass"],
+      ["Size", '1/8" & 1/4"'],
+      ["End Connections", "Tube OD / NPT (Male & Female)"],
+      ["Pressure Rating", "300 PSI at 20°C"],
+      ["Temperature Range", "-28°C to 93°C"],
+      ["Orifice", "2.3 mm to 3.3 mm"],
+      ["Seat & Seals", "PTFE seat · Viton O-ring (standard) / Buna-N / EPDM"],
+    ],
+    applications: ["Instrument air lines", "Gas sampling panels", "Laboratory & analyser systems", "Test benches"],
   },
   {
     id: "valve-fittings",
