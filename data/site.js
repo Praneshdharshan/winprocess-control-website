@@ -1,5 +1,6 @@
 import { TUBE_FITTINGS, TUBE_FITTING_GROUPS } from "./tubeFittings";
 import { PIPE_FITTINGS, PIPE_FITTING_GROUPS } from "./pipeFittings";
+import { HIGH_PRESSURE_FITTINGS, HIGH_PRESSURE_FITTING_GROUPS } from "./highPressureFittings";
 import { asset } from "@/lib/asset";
 
 // The address used in search results, link previews and the sitemap.
@@ -294,14 +295,18 @@ export const PRODUCTS = [
     brand: "WIN-LOK",
     category: "Tube & High Pressure Fittings",
     image: asset("/images/products/high-pressure-fittings.jpg"),
-    description: "Coned-and-threaded elbows, tees, crosses and adapters for ultra high pressure tube connections.",
+    description: "Coned and threaded high pressure fittings, tubing, adapters and couplings for tube connections up to 60000 PSI.",
     overview:
-      "Block-style elbows, tees and crosses and straight adapters with UNF or metric coned-and-threaded connections for ultra high pressure service up to 60000 PSI, suitable for tube connections from 1/4\" to 3/4\".",
+      "The complete coned and threaded range for ultra high pressure service up to 60000 PSI: glands, collars, plugs, caps, unions, elbows, tees, crosses, tubing and nipples, plus adapters and couplings to medium pressure, NPT, JIC, Type M and tube fitting ends.",
+    hideVariantCount: true,
+    menuGroups: true,
+    variants: HIGH_PRESSURE_FITTINGS,
+    variantGroups: HIGH_PRESSURE_FITTING_GROUPS,
     specs: [
-      ["Type", "Elbow / Tee / Cross / Adapter"],
+      ["Type", "Glands, Collars, Plugs, Caps, Unions, Elbow, Tee, Cross, Tubing, Nipples, Adapters & Couplings"],
       ["M.O.C", "Stainless Steel / Carbon Steel / Brass"],
       ["Size", '1/4" to 3/4" (suitable for tube connection)'],
-      ["End Connections", "UNF / Metric"],
+      ["End Connections", "Coned & Threaded (UNF / Metric) · NPT / JIC / Type M adapters"],
       ["Pressure Rating", "10000 PSI to 60000 PSI"],
     ],
     applications: ["Hydrostatic test systems", "Water-jet & intensifier lines", "Research & defence labs", "Chemical injection"],

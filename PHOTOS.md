@@ -20,6 +20,9 @@ air-header, syphon, thermowells.
 Tube fittings range (`public/images/products/tube-fittings/`): one file per fitting,
 named after the fitting (e.g. `male-connector.jpg`, `union-elbow.jpg`).
 
+High pressure fittings range (`public/images/products/high-pressure-fittings/`): one file per fitting,
+named after the fitting (e.g. `union-tee.jpg`, `collar.jpg`).
+
 Site photos (`public/images/`) are real photographs from Pexels, free for commercial use:
 `hero-refinery.jpg` (pexels.com/photo/32399141, Igor Passchier) and `workshop.jpg`
 (pexels.com/photo/8956445). A photo of your own workshop in place of `workshop.jpg` builds more trust.
